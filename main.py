@@ -17,8 +17,8 @@ import sys
 # Initialize pygame
 pygame.init()
 pygame.display.set_caption("Street Fighter Pygame Clone v1.0.0")
-#disp = pygame.display.set_mode((1920, 1080), pygame.FULLSCREEN)
-disp = pygame.display.set_mode((1920, 1080))
+window = pygame.display.set_mode((640, 480))
+disp = pygame.Surface((1920, 1080))
 clock = pygame.time.Clock()
 
 # Game states
@@ -187,6 +187,7 @@ while running:
     elif current_state == GAME_OVER:
         draw_game_over(winner)
 
+    pygame.transform.scale(disp, window.get_size(), window)
     pygame.display.flip()
     clock.tick(60)
 
