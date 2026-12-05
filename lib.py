@@ -586,7 +586,7 @@ class Ryu(Character):
     def __init__(self, flip, controller, coord, size, opponent, disp):
         super().__init__(flip, controller, size, opponent, disp)
         self.rect = pygame.Rect(coord, size)
-        self.frames = parse_spritesheet(pygame.image.load("./ryu_spritesheet.png").convert_alpha(), [144, 130], 14, 15, size)
+        self.frames = self.load_frames(size)
         self.health = TOTAL_HEALTH
         self.vel_x = 0
         self.vel_y = 0
@@ -603,6 +603,10 @@ class Ryu(Character):
         # Keep track of special moves
         self.specials = {}
         self.special_func = []
+
+    def load_frames(self, size):
+        spritesheet = pygame.image.load("./ryu_spritesheet.png").convert_alpha()
+        return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def reset(self):
         """Reset the player's state to initial conditions"""
@@ -745,6 +749,12 @@ class Ryu(Character):
     def hit(self, dmg, stuntime, knockback, hit_frame_final_index):
         super().hit(dmg, stuntime, knockback, hit_frame_final_index)
         self.channel.play(RYU_HURT_SFX)
+
+
+class Wilma(Ryu):
+    def load_frames(self, size):
+        spritesheet = pygame.image.load("./wilma_spritesheet.png").convert_alpha()
+        return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
 
 

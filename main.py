@@ -126,7 +126,7 @@ except Exception as e:
     background.fill((0, 0, 0))
 
 # Initialize players
-player1 = Ryu(False, None, [0, FLOOR], playersize, None, disp)
+player1 = Wilma(False, None, [0, FLOOR], playersize, None, disp)
 player1.player = 0  # Set player number for key binding
 if use_controller:
     player2 = Ryu(True, controller, [1600, FLOOR], playersize, player1, disp)
