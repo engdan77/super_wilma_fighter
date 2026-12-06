@@ -587,6 +587,7 @@ class Ryu(Character):
         super().__init__(flip, controller, size, opponent, disp)
         self.rect = pygame.Rect(coord, size)
         self.frames = self.load_frames(size)
+        self.sfx = self.load_sfx()
         self.health = TOTAL_HEALTH
         self.vel_x = 0
         self.vel_y = 0
@@ -608,6 +609,10 @@ class Ryu(Character):
         spritesheet = pygame.image.load("./daniel_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
+    def load_sfx(self):
+        return {'HURT': RYU_HURT_SFX, 'JUMP': RYU_JUMP_SFX, 'HEAVY': RYU_HEAVY_SFX, 'MEDIUM': RYU_MEDIUM_SFX,
+                'LIGHT': RYU_LIGHT_SFX, 'HADOUKEN': RYU_HADOUKEN_SFX}
+
     def reset(self):
         """Reset the player's state to initial conditions"""
         self.health = TOTAL_HEALTH
@@ -628,7 +633,7 @@ class Ryu(Character):
     def move(self):
         super().move(jump_side_frames=eval(RYU_JUMP_SIDE), jump_frames=eval(RYU_JUMP_STRAIGHT), walk_right_frames=cycle(add_delay(self.frames[15:20], 5)),
                      walk_left_frames=cycle(add_delay(self.frames[21:27], 5)), crouching_frames=chain(iter((self.frames[34], None, self.frames[35])), cycle((None,))),
-                     crouch_up_frames=iter((self.frames[34],None)), jump_sfx=RYU_JUMP_SFX)
+                     crouch_up_frames=iter((self.frames[34],None)), jump_sfx=self.sfx['JUMP'])
 
     # Implements special attacks(hadouken) while specifying animations for basic ones
     def attack(self):
@@ -714,7 +719,7 @@ class Ryu(Character):
             if input_towards_center and any((keys[1][0], keys[1][1], keys[1][2])) and nested_sum(keys) == 2 and time < self.specials['hadouken_time'] + RYU_HADOUKEN_LEEWAY:    # Cannot perform hadouken if over time limit, or pressing any other buttons
                 self.action = [hadouken, "hadouken", 'bot', None, None, None]
                 self.queue_add_frames(chain(add_delay(self.frames[94:99], 5), iter([None for i in range(5)])), force=True)
-                self.channel.play(RYU_HADOUKEN_SFX)
+                self.channel.play(self.sfx['HADOUKEN'])
                 return
 
         # Stage two
@@ -729,30 +734,34 @@ class Ryu(Character):
 
         # Animation and attack data
         super().attack(keys, lpunch_hbox=RYU_LPUNCH_HBOX, lpunch_kb=RYU_LPUNCH_KB, lpunch_st=RYU_LPUNCH_ST, lpunch_frames=eval(RYU_LPUNCH),
-                       lpunch_rect=self.frames[12], lpunch_index=47, lpunch_dmg=RYU_LPUNCH_DMG, lpunch_sfx=RYU_LIGHT_SFX, hit_frame_final_index=140, mpunch_hbox=RYU_MPUNCH_HBOX, mpunch_kb=RYU_MPUNCH_KB, mpunch_st=RYU_MPUNCH_ST,
-                       mpunch_frames=eval(RYU_MPUNCH), mpunch_rect=self.frames[12], mpunch_index=50, mpunch_dmg=RYU_MPUNCH_DMG, mpunch_sfx=RYU_MEDIUM_SFX, hpunch_hbox=RYU_HPUNCH_HBOX, hpunch_kb=RYU_HPUNCH_KB, hpunch_st=RYU_HPUNCH_KB,
-                       hpunch_frames=eval(RYU_HPUNCH), hpunch_rect=self.frames[12], hpunch_index=52, hpunch_dmg=RYU_HPUNCH_DMG, hpunch_sfx=RYU_HEAVY_SFX, lkick_hbox=RYU_LKICK_HBOX, lkick_kb=RYU_LKICK_KB, lkick_st=RYU_LKICK_ST,
-                       lkick_frames=eval(RYU_LKICK), lkick_rect=self.frames[57], lkick_index=58, lkick_dmg=RYU_LKICK_DMG, lkick_sfx=RYU_LIGHT_SFX, mkick_hbox=RYU_MKICK_HBOX, mkick_kb=RYU_MKICK_KB, mkick_st=RYU_MKICK_ST, mkick_frames=eval(RYU_MKICK),
-                       mkick_rect=self.frames[12], mkick_index=63, mkick_dmg=RYU_MKICK_DMG, mkick_sfx=RYU_MEDIUM_SFX,  hkick_hbox=RYU_HKICK_HBOX, hkick_kb=RYU_HKICK_KB, hkick_st=RYU_HKICK_ST, hkick_frames=eval(RYU_HKICK),
-                       hkick_rect=self.frames[12], hkick_index=66, hkick_dmg=RYU_HKICK_DMG, hkick_sfx=RYU_HEAVY_SFX,
+                       lpunch_rect=self.frames[12], lpunch_index=47, lpunch_dmg=RYU_LPUNCH_DMG, lpunch_sfx=self.sfx['LIGHT'], hit_frame_final_index=140, mpunch_hbox=RYU_MPUNCH_HBOX, mpunch_kb=RYU_MPUNCH_KB, mpunch_st=RYU_MPUNCH_ST,
+                       mpunch_frames=eval(RYU_MPUNCH), mpunch_rect=self.frames[12], mpunch_index=50, mpunch_dmg=RYU_MPUNCH_DMG, mpunch_sfx=self.sfx['MEDIUM'], hpunch_hbox=RYU_HPUNCH_HBOX, hpunch_kb=RYU_HPUNCH_KB, hpunch_st=RYU_HPUNCH_KB,
+                       hpunch_frames=eval(RYU_HPUNCH), hpunch_rect=self.frames[12], hpunch_index=52, hpunch_dmg=RYU_HPUNCH_DMG, hpunch_sfx=self.sfx['HEAVY'], lkick_hbox=RYU_LKICK_HBOX, lkick_kb=RYU_LKICK_KB, lkick_st=RYU_LKICK_ST,
+                       lkick_frames=eval(RYU_LKICK), lkick_rect=self.frames[57], lkick_index=58, lkick_dmg=RYU_LKICK_DMG, lkick_sfx=self.sfx['LIGHT'], mkick_hbox=RYU_MKICK_HBOX, mkick_kb=RYU_MKICK_KB, mkick_st=RYU_MKICK_ST, mkick_frames=eval(RYU_MKICK),
+                       mkick_rect=self.frames[12], mkick_index=63, mkick_dmg=RYU_MKICK_DMG, mkick_sfx=self.sfx['MEDIUM'],  hkick_hbox=RYU_HKICK_HBOX, hkick_kb=RYU_HKICK_KB, hkick_st=RYU_HKICK_ST, hkick_frames=eval(RYU_HKICK),
+                       hkick_rect=self.frames[12], hkick_index=66, hkick_dmg=RYU_HKICK_DMG, hkick_sfx=self.sfx['HEAVY'],
 
                        crouch_punch_hbox=RYU_CROUCH_PUNCH_HBOX, crouch_punch_kb=RYU_CROUCH_PUNCH_KB, crouch_punch_st=RYU_CROUCH_PUNCH_ST, crouch_punch_frames=eval(RYU_CROUCH_PUNCH),
-                       crouch_punch_rect=self.frames[35], crouch_punch_index=80, crouch_punch_dmg=RYU_CROUCH_PUNCH_DMG, crouch_punch_sfx=RYU_MEDIUM_SFX,
+                       crouch_punch_rect=self.frames[35], crouch_punch_index=80, crouch_punch_dmg=RYU_CROUCH_PUNCH_DMG, crouch_punch_sfx=self.sfx['MEDIUM'],
                        crouch_kick_hbox=RYU_CROUCH_KICK_HBOX, crouch_kick_kb=RYU_CROUCH_KICK_KB, crouch_kick_st=RYU_CROUCH_KICK_ST,
-                       crouch_kick_frames=eval(RYU_CROUCH_KICK), crouch_kick_rect=self.frames[35], crouch_kick_index=82, crouch_kick_dmg=RYU_CROUCH_KICK_DMG, crouch_kick_sfx=RYU_HEAVY_SFX,
+                       crouch_kick_frames=eval(RYU_CROUCH_KICK), crouch_kick_rect=self.frames[35], crouch_kick_index=82, crouch_kick_dmg=RYU_CROUCH_KICK_DMG, crouch_kick_sfx=self.sfx['HEAVY'],
 
                        air_punch_hbox=RYU_AIR_PUNCH_HBOX, air_punch_kb=RYU_AIR_PUNCH_KB, air_punch_st=RYU_AIR_PUNCH_KB, air_punch_frames=eval(RYU_AIR_PUNCH), air_punch_rect=self.frames[74],
-                       air_punch_index=77, air_punch_dmg=RYU_AIR_PUNCH_DMG, air_punch_sfx=RYU_LIGHT_SFX, air_kick_hbox=RYU_AIR_KICK_HBOX, air_kick_kb=RYU_AIR_KICK_KB,
-                       air_kick_st=RYU_AIR_KICK_ST, air_kick_frames=eval(RYU_AIR_KICK), air_kick_rect=self.frames[70], air_kick_index=72, air_kick_dmg=RYU_AIR_KICK_DMG, air_kick_sfx=RYU_HEAVY_SFX)
+                       air_punch_index=77, air_punch_dmg=RYU_AIR_PUNCH_DMG, air_punch_sfx=self.sfx['LIGHT'], air_kick_hbox=RYU_AIR_KICK_HBOX, air_kick_kb=RYU_AIR_KICK_KB,
+                       air_kick_st=RYU_AIR_KICK_ST, air_kick_frames=eval(RYU_AIR_KICK), air_kick_rect=self.frames[70], air_kick_index=72, air_kick_dmg=RYU_AIR_KICK_DMG, air_kick_sfx=self.sfx['HEAVY'])
 
     # Extends character.hit, and plays hit sound
     def hit(self, dmg, stuntime, knockback, hit_frame_final_index):
         super().hit(dmg, stuntime, knockback, hit_frame_final_index)
-        self.channel.play(RYU_HURT_SFX)
+        self.channel.play(self.sfx['HURT'])
 
 
 class Wilma(Ryu):
     def load_frames(self, size):
         spritesheet = pygame.image.load("./wilma_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
+
+    def load_sfx(self):
+        return {'HURT': WILMA_HURT_SFX, 'JUMP': WILMA_JUMP_SFX, 'HEAVY': WILMA_HEAVY_SFX, 'MEDIUM': WILMA_MEDIUM_SFX,
+                'LIGHT': WILMA_LIGHT_SFX, 'HADOUKEN': WILMA_HADOUKEN_SFX}
 

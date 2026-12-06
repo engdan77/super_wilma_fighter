@@ -163,5 +163,12 @@ RYU_MEDIUM_SFX = load_sound("./SFX/Ryu/medium.wav")
 RYU_LIGHT_SFX = load_sound("./SFX/Ryu/light.wav")
 RYU_HADOUKEN_SFX = load_sound("./SFX/Ryu/hadouken.mp3")
 
+WILMA_HURT_SFX = load_sound("./SFX/Wilma/hurt.wav")
+WILMA_JUMP_SFX = load_sound("./SFX/Wilma/jump.wav")
+WILMA_HEAVY_SFX = load_sound("./SFX/Wilma/heavy.wav")
+WILMA_MEDIUM_SFX = load_sound("./SFX/Wilma/medium.wav")
+WILMA_LIGHT_SFX = load_sound("./SFX/Wilma/light.wav")
+WILMA_HADOUKEN_SFX = load_sound("./SFX/Wilma/hadouken.mp3")
+
 
 
