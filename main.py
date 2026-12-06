@@ -90,7 +90,7 @@ try:
     if not os.path.exists("./music"):
         os.makedirs("./music")
     for filename in os.listdir("./music"):
-        if filename.endswith(".mp3"):
+        if filename == "fight_music.mp3":
             music.append("./music/" + filename)
 except Exception as e:
     print(f"Warning: Could not load music directory: {e}")
