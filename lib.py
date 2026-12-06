@@ -605,7 +605,7 @@ class Ryu(Character):
         self.special_func = []
 
     def load_frames(self, size):
-        spritesheet = pygame.image.load("./ryu_spritesheet.png").convert_alpha()
+        spritesheet = pygame.image.load("./daniel_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def reset(self):
@@ -756,18 +756,3 @@ class Wilma(Ryu):
         spritesheet = pygame.image.load("./wilma_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
-
-
-
-
-
-# Prototype character for chun li, sprite was too low quality
-# class ChunLi(Character):
-#     def __init__(self, flip, player, coord, size):
-#         super().__init__(flip, player, size)
-#         spritesheet = pygame.image.load("./chunli_spritesheet.png").convert_alpha()
-#         self.frames = parse_spritesheet(spritesheet, [90, 138], 21, 10, [90*6, 138*6])
-#         self.rect = self.frames[0].get_bounding_rect()
-#         self.idle = cycle(add_delay(self.frames[:4], 9))
-#     def move(self, keys):
-#         super().move(keys)
