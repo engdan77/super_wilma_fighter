@@ -153,13 +153,11 @@ except Exception as e:
     background.fill((0, 0, 0))
 
 # Initialize players
-player1 = Wilma(False, None, [0, FLOOR], playersize, None, disp)
-player1.player = 0  # Set player number for key binding
-if use_controller:
-    player2 = Daniel(True, controller, [1600, FLOOR], playersize, player1, disp)
-else:
-    player2 = Daniel(True, None, [1600, FLOOR], playersize, player1, disp)
-    player2.player = 1  # Set player number for key binding
+# Player 1 (Wilma) is on the right and uses the second key set; Player 2 (Daniel) is on the left and uses the first key set
+player1 = Wilma(True, controller if use_controller else None, [1600, FLOOR], playersize, None, disp)
+player1.player = 1  # Set player number for key binding
+player2 = Daniel(False, None, [0, FLOOR], playersize, player1, disp)
+player2.player = 0  # Set player number for key binding
 player1.opponent = player2
 
 # Game loop
