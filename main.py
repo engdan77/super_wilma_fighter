@@ -202,7 +202,7 @@ while running:
                         player2.reset()
             elif event.key == pygame.K_SPACE and current_state == HELP:
                 current_state = MENU
-            if current_state == GAME_OVER and event.key != pygame.K_ESCAPE:
+            if current_state == GAME_OVER and event.key != pygame.K_ESCAPE and pygame.time.get_ticks() - game_over_time >= 2000:
                 current_state = GAME
                 player1.reset()
                 player2.reset()
@@ -233,6 +233,7 @@ while running:
         # Check for game over
         if player1.health <= 0 or player2.health <= 0:
             current_state = GAME_OVER
+            game_over_time = pygame.time.get_ticks()
             winner = 2 if player1.health <= 0 else 1
     elif current_state == GAME_OVER:
         draw_game_over(winner)
