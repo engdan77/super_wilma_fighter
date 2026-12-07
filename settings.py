@@ -152,16 +152,16 @@ def load_sound(path):
 # Create SFX directory if it doesn't exist
 if not os.path.exists("./SFX"):
     os.makedirs("./SFX")
-if not os.path.exists("./SFX/Ryu"):
-    os.makedirs("./SFX/Ryu")
+if not os.path.exists("SFX/Daniel"):
+    os.makedirs("SFX/Daniel")
 
-DANIEL_DEATH_SFX = load_sound("./SFX/Ryu/death.wav")
-DANIEL_HURT_SFX = load_sound("./SFX/Ryu/hurt.wav")
-DANIEL_JUMP_SFX = load_sound("./SFX/Ryu/jump.wav")
-DANIEL_HEAVY_SFX = load_sound("./SFX/Ryu/heavy.wav")
-DANIEL_MEDIUM_SFX = load_sound("./SFX/Ryu/medium.wav")
-DANIEL_LIGHT_SFX = load_sound("./SFX/Ryu/light.wav")
-DANIEL_HADOUKEN_SFX = load_sound("./SFX/Ryu/hadouken.mp3")
+DANIEL_DEATH_SFX = load_sound("SFX/Daniel/death.wav")
+DANIEL_HURT_SFX = load_sound("SFX/Daniel/hurt.wav")
+DANIEL_JUMP_SFX = load_sound("SFX/Daniel/jump.wav")
+DANIEL_HEAVY_SFX = load_sound("SFX/Daniel/heavy.wav")
+DANIEL_MEDIUM_SFX = load_sound("SFX/Daniel/medium.wav")
+DANIEL_LIGHT_SFX = load_sound("SFX/Daniel/light.wav")
+DANIEL_HADOUKEN_SFX = load_sound("SFX/Daniel/hadouken.mp3")
 
 WILMA_HURT_SFX = load_sound("./SFX/Wilma/hurt.wav")
 WILMA_JUMP_SFX = load_sound("./SFX/Wilma/jump.wav")
