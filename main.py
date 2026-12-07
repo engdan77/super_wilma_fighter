@@ -97,13 +97,26 @@ def draw_help():
     disp.blit(hadouken, (SCREEN_WIDTH//2 - hadouken.get_width()//2, 650))
     disp.blit(shoryuken, (SCREEN_WIDTH//2 - shoryuken.get_width()//2, 700))
 
+def load_wins_image(path):
+    try:
+        return pygame.transform.scale(pygame.image.load(path).convert(), (1920, 1080))
+    except Exception as e:
+        print(f"Warning: Could not load {path}: {e}")
+        return None
+
+wilma_wins_image = load_wins_image("./GFX/wilma_wins.png")
+daniel_wins_image = load_wins_image("./GFX/daniel_wins.png")
+
 def draw_game_over(winner):
+    # winner 1 = Player 1 (Wilma), winner 2 = Player 2 (Daniel)
+    image = wilma_wins_image if winner == 1 else daniel_wins_image
+    if image is not None:
+        disp.blit(image, (0, 0))
+        return
     disp.fill((0, 0, 0))
     game_over = font.render(f"PLAYER {winner} WINS!", True, (255, 255, 255))
     restart_text = small_font.render("PRESS ANY KEY TO PLAY AGAIN", True, (255, 255, 255))
     menu_text = small_font.render("PRESS ESC TO RETURN TO MENU", True, (255, 255, 255))
-    
-    # Draw all elements
     disp.blit(game_over, (SCREEN_WIDTH//2 - game_over.get_width()//2, 300))
     disp.blit(restart_text, (SCREEN_WIDTH//2 - restart_text.get_width()//2, 400))
     disp.blit(menu_text, (SCREEN_WIDTH//2 - menu_text.get_width()//2, 450))
