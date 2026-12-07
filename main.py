@@ -21,13 +21,38 @@ clock = pygame.time.Clock()
 MENU = 0
 GAME = 1
 GAME_OVER = 2
+HELP = 3
 current_state = MENU
+menu_index = 0
+MENU_ITEMS = ["1 Spelare", "2 Spelare", "Hjälp"]
 
 # Font setup
 font = pygame.font.Font(None, 74)
 small_font = pygame.font.Font(None, 36)
 
+try:
+    menu_image = pygame.transform.scale(pygame.image.load("./GFX/menu.png").convert(), (1920, 1080))
+except Exception as e:
+    print(f"Warning: Could not load menu image: {e}")
+    menu_image = pygame.Surface((1920, 1080))
+    menu_image.fill((0, 0, 0))
+menu_font = pygame.font.Font(None, 90)
+RED = (255, 0, 0)
+
 def draw_menu():
+    disp.blit(menu_image, (0, 0))
+    line_height = 100
+    top = 1080 - 80 - line_height * len(MENU_ITEMS)
+    for i, item in enumerate(MENU_ITEMS):
+        text = menu_font.render(item, True, RED)
+        x = SCREEN_WIDTH // 2 - text.get_width() // 2
+        y = top + i * line_height
+        disp.blit(text, (x, y))
+        if i == menu_index:
+            arrow = menu_font.render("<", True, RED)
+            disp.blit(arrow, (x + text.get_width() + 20, y))
+
+def draw_help():
     disp.fill((0, 0, 0))
     title = font.render("Street Fighter Pygame Clone", True, (255, 255, 255))
     start_text = small_font.render("Press SPACE to Start", True, (255, 255, 255))
@@ -140,16 +165,24 @@ while running:
             running = False
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
-                if current_state == GAME_OVER:
-                    current_state = MENU
-                elif current_state == GAME:
+                if current_state in (GAME_OVER, GAME, HELP):
                     current_state = MENU
                 else:
                     running = False
-            if event.key == pygame.K_SPACE and current_state == MENU:
-                current_state = GAME
-                player1.reset()
-                player2.reset()
+            if current_state == MENU:
+                if event.key == pygame.K_UP:
+                    menu_index = (menu_index - 1) % len(MENU_ITEMS)
+                elif event.key == pygame.K_DOWN:
+                    menu_index = (menu_index + 1) % len(MENU_ITEMS)
+                elif event.key == pygame.K_SPACE:
+                    if menu_index == 2:
+                        current_state = HELP
+                    else:
+                        current_state = GAME
+                        player1.reset()
+                        player2.reset()
+            elif event.key == pygame.K_SPACE and current_state == HELP:
+                current_state = MENU
             if current_state == GAME_OVER and event.key != pygame.K_ESCAPE:
                 current_state = GAME
                 player1.reset()
@@ -166,6 +199,8 @@ while running:
 
     if current_state == MENU:
         draw_menu()
+    elif current_state == HELP:
+        draw_help()
     elif current_state == GAME:
         disp.blit(background, (0,0))
         player1.attack()
