@@ -571,6 +571,9 @@ class Character(pygame.sprite.Sprite):
             self.current_frame = frame
         # If no new frame, display previous frame
         else:
+            if self.current_frame is None:
+                # No frame has been drawn yet (animation starts on a delay), fall back to the first frame
+                self.current_frame = self.frames[0]
             if self.flip:
                 blitcoordinate = [self.rect.bottomright[0] - self.current_frame.get_size()[0], self.rect.bottomright[1] - self.current_frame.get_size()[1]]
                 self.disp.blit(self.current_frame, blitcoordinate)

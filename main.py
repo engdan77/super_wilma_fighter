@@ -1,4 +1,4 @@
-# Keyboard Controls -- WASD for movement UIOJKL for attack
+# Keyboard Controls -- Player 1 (Wilma): arrows + Space/LCtrl/LShift/LAlt/E/T; Player 2 (Daniel): WASD + UIOJKL
 # Controller controls -- left stick for movement, abxy + bumpers for attack
 # Special move -- Hadouken -- Down, Down-Forward, Forward + Punch
 import pygame
@@ -65,8 +65,8 @@ def draw_help():
     
     # Basic controls
     controls_title = small_font.render("Basic Controls:", True, (255, 255, 255))
-    p1_controls = small_font.render("Player 1: WASD + UIOJKL", True, (255, 255, 255))
-    p2_controls = small_font.render("Player 2: Arrow Keys + 123456", True, (255, 255, 255))
+    p1_controls = small_font.render("Player 1 (Wilma): Arrow Keys + Space/L-Ctrl/L-Shift/L-Alt/E/T", True, (255, 255, 255))
+    p2_controls = small_font.render("Player 2 (Daniel): WASD + UIOJKL", True, (255, 255, 255))
     
     # Special moves
     special_title = small_font.render("Special Moves:", True, (255, 255, 255))
@@ -75,8 +75,8 @@ def draw_help():
     
     # Attack descriptions
     attack_title = small_font.render("Attack Buttons:", True, (255, 255, 255))
-    p1_attacks = small_font.render("Player 1: U=Low Punch, I=Medium Punch, O=High Punch, J=Low Kick, K=Medium Kick, L=High Kick", True, (255, 255, 255))
-    p2_attacks = small_font.render("Player 2: 1=Low Punch, 2=Medium Punch, 3=High Punch, 4=Low Kick, 5=Medium Kick, 6=High Kick", True, (255, 255, 255))
+    p1_attacks = small_font.render("Player 1 (Wilma): Space=Low Punch, L-Ctrl=Medium Punch, L-Shift=High Punch, L-Alt=Low Kick, E=Medium Kick, T=High Kick", True, (255, 255, 255))
+    p2_attacks = small_font.render("Player 2 (Daniel): U=Low Punch, I=Medium Punch, O=High Punch, J=Low Kick, K=Medium Kick, L=High Kick", True, (255, 255, 255))
     
     # Draw all elements
     disp.blit(title, (SCREEN_WIDTH//2 - title.get_width()//2, 100))

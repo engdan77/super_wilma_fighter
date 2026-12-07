@@ -13,7 +13,7 @@ keyboard_binds = [
 # Controls for keyboard (Player 2)
 keyboard_binds_p2 = [
             [K_UP, K_DOWN, K_LEFT, K_RIGHT],  # Up, down, left, right
-            [K_1, K_2, K_3, K_4, K_5, K_6]  # Low punch, med punch, high punch, low kick, med kick, high kick
+            [K_SPACE, K_LCTRL, K_LSHIFT, K_LALT, K_e, K_t]  # Low punch (A), med punch (B), high punch (X), low kick (Y), med kick (L1), high kick (R1)
 ]
 
 # Mapping the controls allows the program to easily know which inputs are being activated
