@@ -1,4 +1,5 @@
 import pygame
+import random
 from settings import *
 from itertools import cycle, chain
 from pygame.locals import *
@@ -100,11 +101,56 @@ class Character(pygame.sprite.Sprite):
         if not self.frame_queue or force:
             self.frame_queue = frames
 
+    # Simple computer opponent: picks a new command every few frames and holds it
+    def ai_inputs(self):
+        if getattr(self, 'ai_hold', 0) > 0:
+            self.ai_hold -= 1
+            return [list(self.ai_cmd[0]), list(self.ai_cmd[1])]
+        cmd = [[False] * 4, [False] * 6]
+        hold = random.randint(3, 8)
+        dx = self.opponent.rect.centerx - self.rect.centerx
+        toward = 3 if dx > 0 else 2
+        away = 2 if dx > 0 else 3
+        dist = abs(dx)
+        r = random.random()
+        if dist > 450:
+            if r < 0.85:
+                cmd[0][toward] = True
+                hold = random.randint(10, 30)
+            elif r < 0.9:
+                cmd[0][0] = True
+        elif dist > 250:
+            if r < 0.5:
+                cmd[0][toward] = True
+                hold = random.randint(5, 15)
+            elif r < 0.7:
+                cmd[1][random.randint(0, 5)] = True
+                hold = 3
+            elif r < 0.8:
+                cmd[0][0] = True
+        else:
+            if r < 0.5:
+                cmd[1][random.randint(0, 5)] = True
+                hold = 3
+            elif r < 0.65:
+                cmd[0][away] = True
+                hold = random.randint(8, 20)
+            elif r < 0.8:
+                cmd[0][1] = True
+                hold = random.randint(10, 25)
+            elif r < 0.85:
+                cmd[0][0] = True
+        self.ai_cmd = cmd
+        self.ai_hold = hold
+        return [list(cmd[0]), list(cmd[1])]
+
     # Some actions do not want to be reactivated if the key is held down, so we can compare the current input to the previous input to see if any keys are held down
     def keyboard_input(self, held=True):
         keys = pygame.key.get_pressed()
         # Use different key bindings based on which player this is
-        if self.player == 0:  # Player 1
+        if getattr(self, 'ai', False):  # Computer controlled player
+            inputs = self.ai_inputs()
+        elif self.player == 0:  # Player 1
             inputs = [[keys[j] for j in i]for i in keyboard_binds]
         else:  # Player 2
             inputs = [[keys[j] for j in i]for i in keyboard_binds_p2]

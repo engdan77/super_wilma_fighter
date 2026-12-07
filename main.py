@@ -183,6 +183,8 @@ while running:
                         current_state = HELP
                     else:
                         current_state = GAME
+                        player2.ai = (menu_index == 0)  # 1 Spelare: Daniel is computer controlled
+                        player2.ai_hold = 0
                         player1.reset()
                         player2.reset()
             elif event.key == pygame.K_SPACE and current_state == HELP:
