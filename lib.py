@@ -583,7 +583,7 @@ class Character(pygame.sprite.Sprite):
         self.frame_queue = []
 
 # Inherits from Character
-class Ryu(Character):
+class Daniel(Character):
     def __init__(self, flip, controller, coord, size, opponent, disp):
         super().__init__(flip, controller, size, opponent, disp)
         self.rect = pygame.Rect(coord, size)
@@ -611,8 +611,8 @@ class Ryu(Character):
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def load_sfx(self):
-        return {'HURT': RYU_HURT_SFX, 'JUMP': RYU_JUMP_SFX, 'HEAVY': RYU_HEAVY_SFX, 'MEDIUM': RYU_MEDIUM_SFX,
-                'LIGHT': RYU_LIGHT_SFX, 'HADOUKEN': RYU_HADOUKEN_SFX}
+        return {'HURT': DANIEL_HURT_SFX, 'JUMP': DANIEL_JUMP_SFX, 'HEAVY': DANIEL_HEAVY_SFX, 'MEDIUM': DANIEL_MEDIUM_SFX,
+                'LIGHT': DANIEL_LIGHT_SFX, 'HADOUKEN': DANIEL_HADOUKEN_SFX}
 
     def reset(self):
         """Reset the player's state to initial conditions"""
@@ -632,7 +632,7 @@ class Ryu(Character):
 
     # Inherits from move, specifying animations
     def move(self):
-        super().move(jump_side_frames=eval(RYU_JUMP_SIDE), jump_frames=eval(RYU_JUMP_STRAIGHT), walk_right_frames=cycle(add_delay(self.frames[15:20], 5)),
+        super().move(jump_side_frames=eval(DANIEL_JUMP_SIDE), jump_frames=eval(DANIEL_JUMP_STRAIGHT), walk_right_frames=cycle(add_delay(self.frames[15:20], 5)),
                      walk_left_frames=cycle(add_delay(self.frames[21:27], 5)), crouching_frames=chain(iter((self.frames[34], None, self.frames[35])), cycle((None,))),
                      crouch_up_frames=iter((self.frames[34],None)), jump_sfx=self.sfx['JUMP'])
 
@@ -659,9 +659,9 @@ class Ryu(Character):
                     frame = next(animation)
                     # Projectile must fly away from player
                     if dir == 'right':
-                        rect.x -= RYU_HADOUKEN_SPEED
+                        rect.x -= DANIEL_HADOUKEN_SPEED
                     else:
-                        rect.x += RYU_HADOUKEN_SPEED
+                        rect.x += DANIEL_HADOUKEN_SPEED
                     # Flip projectile if player is flipped
                     if frame:
                         if self.flip:
@@ -680,7 +680,7 @@ class Ryu(Character):
                     # Hit opponent if they touch the projectile
                     if rect.colliderect(self.opponent.rect):
                         explosion_anim = iter(self.frames[179:185])
-                        self.opponent.hit(RYU_HADOUKEN_DMG, RYU_HADOUKEN_ST, RYU_HADOUKEN_KB, 140)
+                        self.opponent.hit(DANIEL_HADOUKEN_DMG, DANIEL_HADOUKEN_ST, DANIEL_HADOUKEN_KB, 140)
 
                         # Projectile explodes if it contacts player
                         def hadouken_explosion():
@@ -717,7 +717,7 @@ class Ryu(Character):
         # The input must pass multiple stages in order to perform the move
         # Stage three
         if self.specials.get('hadouken_progress') == 2:
-            if input_towards_center and any((keys[1][0], keys[1][1], keys[1][2])) and nested_sum(keys) == 2 and time < self.specials['hadouken_time'] + RYU_HADOUKEN_LEEWAY:    # Cannot perform hadouken if over time limit, or pressing any other buttons
+            if input_towards_center and any((keys[1][0], keys[1][1], keys[1][2])) and nested_sum(keys) == 2 and time < self.specials['hadouken_time'] + DANIEL_HADOUKEN_LEEWAY:    # Cannot perform hadouken if over time limit, or pressing any other buttons
                 self.action = [hadouken, "hadouken", 'bot', None, None, None]
                 self.queue_add_frames(chain(add_delay(self.frames[94:99], 5), iter([None for i in range(5)])), force=True)
                 self.channel.play(self.sfx['HADOUKEN'])
@@ -734,22 +734,22 @@ class Ryu(Character):
             self.specials['hadouken_time'] = time
 
         # Animation and attack data
-        super().attack(keys, lpunch_hbox=RYU_LPUNCH_HBOX, lpunch_kb=RYU_LPUNCH_KB, lpunch_st=RYU_LPUNCH_ST, lpunch_frames=eval(RYU_LPUNCH),
-                       lpunch_rect=self.frames[12], lpunch_index=47, lpunch_dmg=RYU_LPUNCH_DMG, lpunch_sfx=self.sfx['LIGHT'], hit_frame_final_index=140, mpunch_hbox=RYU_MPUNCH_HBOX, mpunch_kb=RYU_MPUNCH_KB, mpunch_st=RYU_MPUNCH_ST,
-                       mpunch_frames=eval(RYU_MPUNCH), mpunch_rect=self.frames[12], mpunch_index=50, mpunch_dmg=RYU_MPUNCH_DMG, mpunch_sfx=self.sfx['MEDIUM'], hpunch_hbox=RYU_HPUNCH_HBOX, hpunch_kb=RYU_HPUNCH_KB, hpunch_st=RYU_HPUNCH_KB,
-                       hpunch_frames=eval(RYU_HPUNCH), hpunch_rect=self.frames[12], hpunch_index=52, hpunch_dmg=RYU_HPUNCH_DMG, hpunch_sfx=self.sfx['HEAVY'], lkick_hbox=RYU_LKICK_HBOX, lkick_kb=RYU_LKICK_KB, lkick_st=RYU_LKICK_ST,
-                       lkick_frames=eval(RYU_LKICK), lkick_rect=self.frames[57], lkick_index=58, lkick_dmg=RYU_LKICK_DMG, lkick_sfx=self.sfx['LIGHT'], mkick_hbox=RYU_MKICK_HBOX, mkick_kb=RYU_MKICK_KB, mkick_st=RYU_MKICK_ST, mkick_frames=eval(RYU_MKICK),
-                       mkick_rect=self.frames[12], mkick_index=63, mkick_dmg=RYU_MKICK_DMG, mkick_sfx=self.sfx['MEDIUM'],  hkick_hbox=RYU_HKICK_HBOX, hkick_kb=RYU_HKICK_KB, hkick_st=RYU_HKICK_ST, hkick_frames=eval(RYU_HKICK),
-                       hkick_rect=self.frames[12], hkick_index=66, hkick_dmg=RYU_HKICK_DMG, hkick_sfx=self.sfx['HEAVY'],
+        super().attack(keys, lpunch_hbox=DANIEL_LPUNCH_HBOX, lpunch_kb=DANIEL_LPUNCH_KB, lpunch_st=DANIEL_LPUNCH_ST, lpunch_frames=eval(DANIEL_LPUNCH),
+                       lpunch_rect=self.frames[12], lpunch_index=47, lpunch_dmg=DANIEL_LPUNCH_DMG, lpunch_sfx=self.sfx['LIGHT'], hit_frame_final_index=140, mpunch_hbox=DANIEL_MPUNCH_HBOX, mpunch_kb=DANIEL_MPUNCH_KB, mpunch_st=DANIEL_MPUNCH_ST,
+                       mpunch_frames=eval(DANIEL_MPUNCH), mpunch_rect=self.frames[12], mpunch_index=50, mpunch_dmg=DANIEL_MPUNCH_DMG, mpunch_sfx=self.sfx['MEDIUM'], hpunch_hbox=DANIEL_HPUNCH_HBOX, hpunch_kb=DANIEL_HPUNCH_KB, hpunch_st=DANIEL_HPUNCH_KB,
+                       hpunch_frames=eval(DANIEL_HPUNCH), hpunch_rect=self.frames[12], hpunch_index=52, hpunch_dmg=DANIEL_HPUNCH_DMG, hpunch_sfx=self.sfx['HEAVY'], lkick_hbox=DANIEL_LKICK_HBOX, lkick_kb=DANIEL_LKICK_KB, lkick_st=DANIEL_LKICK_ST,
+                       lkick_frames=eval(DANIEL_LKICK), lkick_rect=self.frames[57], lkick_index=58, lkick_dmg=DANIEL_LKICK_DMG, lkick_sfx=self.sfx['LIGHT'], mkick_hbox=DANIEL_MKICK_HBOX, mkick_kb=DANIEL_MKICK_KB, mkick_st=DANIEL_MKICK_ST, mkick_frames=eval(DANIEL_MKICK),
+                       mkick_rect=self.frames[12], mkick_index=63, mkick_dmg=DANIEL_MKICK_DMG, mkick_sfx=self.sfx['MEDIUM'],  hkick_hbox=DANIEL_HKICK_HBOX, hkick_kb=DANIEL_HKICK_KB, hkick_st=DANIEL_HKICK_ST, hkick_frames=eval(DANIEL_HKICK),
+                       hkick_rect=self.frames[12], hkick_index=66, hkick_dmg=DANIEL_HKICK_DMG, hkick_sfx=self.sfx['HEAVY'],
 
-                       crouch_punch_hbox=RYU_CROUCH_PUNCH_HBOX, crouch_punch_kb=RYU_CROUCH_PUNCH_KB, crouch_punch_st=RYU_CROUCH_PUNCH_ST, crouch_punch_frames=eval(RYU_CROUCH_PUNCH),
-                       crouch_punch_rect=self.frames[35], crouch_punch_index=80, crouch_punch_dmg=RYU_CROUCH_PUNCH_DMG, crouch_punch_sfx=self.sfx['MEDIUM'],
-                       crouch_kick_hbox=RYU_CROUCH_KICK_HBOX, crouch_kick_kb=RYU_CROUCH_KICK_KB, crouch_kick_st=RYU_CROUCH_KICK_ST,
-                       crouch_kick_frames=eval(RYU_CROUCH_KICK), crouch_kick_rect=self.frames[35], crouch_kick_index=82, crouch_kick_dmg=RYU_CROUCH_KICK_DMG, crouch_kick_sfx=self.sfx['HEAVY'],
+                       crouch_punch_hbox=DANIEL_CROUCH_PUNCH_HBOX, crouch_punch_kb=DANIEL_CROUCH_PUNCH_KB, crouch_punch_st=DANIEL_CROUCH_PUNCH_ST, crouch_punch_frames=eval(DANIEL_CROUCH_PUNCH),
+                       crouch_punch_rect=self.frames[35], crouch_punch_index=80, crouch_punch_dmg=DANIEL_CROUCH_PUNCH_DMG, crouch_punch_sfx=self.sfx['MEDIUM'],
+                       crouch_kick_hbox=DANIEL_CROUCH_KICK_HBOX, crouch_kick_kb=DANIEL_CROUCH_KICK_KB, crouch_kick_st=DANIEL_CROUCH_KICK_ST,
+                       crouch_kick_frames=eval(DANIEL_CROUCH_KICK), crouch_kick_rect=self.frames[35], crouch_kick_index=82, crouch_kick_dmg=DANIEL_CROUCH_KICK_DMG, crouch_kick_sfx=self.sfx['HEAVY'],
 
-                       air_punch_hbox=RYU_AIR_PUNCH_HBOX, air_punch_kb=RYU_AIR_PUNCH_KB, air_punch_st=RYU_AIR_PUNCH_KB, air_punch_frames=eval(RYU_AIR_PUNCH), air_punch_rect=self.frames[74],
-                       air_punch_index=77, air_punch_dmg=RYU_AIR_PUNCH_DMG, air_punch_sfx=self.sfx['LIGHT'], air_kick_hbox=RYU_AIR_KICK_HBOX, air_kick_kb=RYU_AIR_KICK_KB,
-                       air_kick_st=RYU_AIR_KICK_ST, air_kick_frames=eval(RYU_AIR_KICK), air_kick_rect=self.frames[70], air_kick_index=72, air_kick_dmg=RYU_AIR_KICK_DMG, air_kick_sfx=self.sfx['HEAVY'])
+                       air_punch_hbox=DANIEL_AIR_PUNCH_HBOX, air_punch_kb=DANIEL_AIR_PUNCH_KB, air_punch_st=DANIEL_AIR_PUNCH_KB, air_punch_frames=eval(DANIEL_AIR_PUNCH), air_punch_rect=self.frames[74],
+                       air_punch_index=77, air_punch_dmg=DANIEL_AIR_PUNCH_DMG, air_punch_sfx=self.sfx['LIGHT'], air_kick_hbox=DANIEL_AIR_KICK_HBOX, air_kick_kb=DANIEL_AIR_KICK_KB,
+                       air_kick_st=DANIEL_AIR_KICK_ST, air_kick_frames=eval(DANIEL_AIR_KICK), air_kick_rect=self.frames[70], air_kick_index=72, air_kick_dmg=DANIEL_AIR_KICK_DMG, air_kick_sfx=self.sfx['HEAVY'])
 
     # Extends character.hit, and plays hit sound
     def hit(self, dmg, stuntime, knockback, hit_frame_final_index):
@@ -757,7 +757,7 @@ class Ryu(Character):
         self.channel.play(self.sfx['HURT'])
 
 
-class Wilma(Ryu):
+class Wilma(Daniel):
     def load_frames(self, size):
         spritesheet = pygame.image.load("./GFX/wilma_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)

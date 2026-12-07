@@ -1,7 +1,3 @@
-# Street Fighter Pygame Clone
-# Version 1.0.0
-# Created for itch.io
-# Charles Huang 6/17/2022
 # Keyboard Controls -- WASD for movement UIOJKL for attack
 # Controller controls -- left stick for movement, abxy + bumpers for attack
 # Special move -- Hadouken -- Down, Down-Forward, Forward + Punch
@@ -16,7 +12,7 @@ import sys
 
 # Initialize pygame
 pygame.init()
-pygame.display.set_caption("Street Fighter Pygame Clone v1.0.0")
+pygame.display.set_caption("Super Wilma Fighter")
 window = pygame.display.set_mode((640, 480))
 disp = pygame.Surface((1920, 1080))
 clock = pygame.time.Clock()
@@ -129,9 +125,9 @@ except Exception as e:
 player1 = Wilma(False, None, [0, FLOOR], playersize, None, disp)
 player1.player = 0  # Set player number for key binding
 if use_controller:
-    player2 = Ryu(True, controller, [1600, FLOOR], playersize, player1, disp)
+    player2 = Daniel(True, controller, [1600, FLOOR], playersize, player1, disp)
 else:
-    player2 = Ryu(True, None, [1600, FLOOR], playersize, player1, disp)
+    player2 = Daniel(True, None, [1600, FLOOR], playersize, player1, disp)
     player2.player = 1  # Set player number for key binding
 player1.opponent = player2
 

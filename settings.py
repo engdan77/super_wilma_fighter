@@ -55,91 +55,91 @@ DEFAULT_INPUTS = [
     ]
 
 # Animations
-RYU_JUMP_STRAIGHT = "iter((self.frames[27], None, None, None, None, None, self.frames[28],None, None, None, None, None, self.frames[29], None, None, None,  self.frames[30], None, None, None, None, None, self.frames[31], None, None, None, None, None, None, None,self.frames[32], None, None, None, None, None, None, None, self.frames[33], None, None, self.frames[27], None, None, None, None, None, None, None, None, None))"
-RYU_JUMP_SIDE = "iter((self.frames[36], None, None, None, None,None, None, None, self.frames[37], None, None,None, None, None, self.frames[38],None, None, None, None, self.frames[39],None, None, self.frames[40],None, None,None,None,None, None, None, self.frames[41],None, None, None, self.frames[42],None, None,None, None,  self.frames[43], None, None,self.frames[27],None, None,None,None,None,None,None, None))"
+DANIEL_JUMP_STRAIGHT = "iter((self.frames[27], None, None, None, None, None, self.frames[28],None, None, None, None, None, self.frames[29], None, None, None,  self.frames[30], None, None, None, None, None, self.frames[31], None, None, None, None, None, None, None,self.frames[32], None, None, None, None, None, None, None, self.frames[33], None, None, self.frames[27], None, None, None, None, None, None, None, None, None))"
+DANIEL_JUMP_SIDE = "iter((self.frames[36], None, None, None, None,None, None, None, self.frames[37], None, None,None, None, None, self.frames[38],None, None, None, None, self.frames[39],None, None, self.frames[40],None, None,None,None,None, None, None, self.frames[41],None, None, None, self.frames[42],None, None,None, None,  self.frames[43], None, None,self.frames[27],None, None,None,None,None,None,None, None))"
 
-RYU_LPUNCH = "iter((None, None, self.frames[46], self.frames[47], None, None, None, self.frames[46], None, None, None, None, None, None))"
-RYU_MPUNCH = "iter((self.frames[48], None, None, None,self.frames[49], self.frames[50], None, None, None, None,None,None, self.frames[49], None, None, None, None, None, None, None, None, None, None, None, None," \
+DANIEL_LPUNCH = "iter((None, None, self.frames[46], self.frames[47], None, None, None, self.frames[46], None, None, None, None, None, None))"
+DANIEL_MPUNCH = "iter((self.frames[48], None, None, None,self.frames[49], self.frames[50], None, None, None, None,None,None, self.frames[49], None, None, None, None, None, None, None, None, None, None, None, None," \
              " self.frames[48], None, None, None, None, None, None, None))"
-RYU_HPUNCH = "iter((self.frames[51], None, None,None, None, None, self.frames[52], None, None,None, None, None, None, None, None, None,  None,None, None, None,None, None, None, None, None, self.frames[51], None, None, None, None, None, " \
+DANIEL_HPUNCH = "iter((self.frames[51], None, None,None, None, None, self.frames[52], None, None,None, None, None, None, None, None, None,  None,None, None, None,None, None, None, None, None, self.frames[51], None, None, None, None, None, " \
              "None))"
-RYU_LKICK = "iter((self.frames[60], None, self.frames[56],None,  self.frames[57], None, None,  self.frames[58], None, None, None, None, None, None, self.frames[59], None, None, None, None, None, None, None, None, None))"
-RYU_MKICK = "iter((self.frames[61], None, None, self.frames[62], None, None, self.frames[63], None, None, None, None, None, None, None, None, self.frames[62], None, None, None, None, None, None, " \
+DANIEL_LKICK = "iter((self.frames[60], None, self.frames[56],None,  self.frames[57], None, None,  self.frames[58], None, None, None, None, None, None, self.frames[59], None, None, None, None, None, None, None, None, None))"
+DANIEL_MKICK = "iter((self.frames[61], None, None, self.frames[62], None, None, self.frames[63], None, None, None, None, None, None, None, None, self.frames[62], None, None, None, None, None, None, " \
             "None, self.frames[61], None, None, None, None, None ))"
-RYU_HKICK = "iter((self.frames[64], None, None, None, None, self.frames[65], None, None, None,None, None, None, None, self.frames[66], None, None, None, None, None, self.frames[67], None, None, None, self.frames[68], " \
+DANIEL_HKICK = "iter((self.frames[64], None, None, None, None, self.frames[65], None, None, None,None, None, None, None, self.frames[66], None, None, None, None, None, self.frames[67], None, None, None, self.frames[68], " \
             "None, None, None, None, None, None, None, self.frames[69], None, None, None, None, None, None))"
 
-RYU_CROUCH_PUNCH = "iter((self.frames[78], None, None, self.frames[79], None, None, None, None, self.frames[80], None, None, None, self.frames[79], None, None, None, None, None,self.frames[78], None, None, None, None, None, None))"
-RYU_CROUCH_KICK = "iter((self.frames[81], None, None, None, None, self.frames[82], None, None, None, None, None,  self.frames[83], None, None, None, None, None, None, self.frames[84], None, None,None, None, None, self.frames[85], " \
+DANIEL_CROUCH_PUNCH = "iter((self.frames[78], None, None, self.frames[79], None, None, None, None, self.frames[80], None, None, None, self.frames[79], None, None, None, None, None,self.frames[78], None, None, None, None, None, None))"
+DANIEL_CROUCH_KICK = "iter((self.frames[81], None, None, None, None, self.frames[82], None, None, None, None, None,  self.frames[83], None, None, None, None, None, None, self.frames[84], None, None,None, None, None, self.frames[85], " \
                   "None, None, None, None, None, self.frames[86], None, None, None, None, None))"
 
-RYU_AIR_KICK = "iter((None, None, self.frames[70], None, None, None, None, None, None,None, None,  self.frames[71], None, None, None, self.frames[72], None, None, None, None, None, None))"
-RYU_AIR_PUNCH = "iter((None, None, self.frames[75], None, None, None, self.frames[76], None, None, None, None, self.frames[77], None, None, None, None, None, None, None, None, None, None,))"
+DANIEL_AIR_KICK = "iter((None, None, self.frames[70], None, None, None, None, None, None,None, None,  self.frames[71], None, None, None, self.frames[72], None, None, None, None, None, None))"
+DANIEL_AIR_PUNCH = "iter((None, None, self.frames[75], None, None, None, self.frames[76], None, None, None, None, self.frames[77], None, None, None, None, None, None, None, None, None, None,))"
 
 # Hitboxes
-RYU_LPUNCH_HBOX = [180, 100]
-RYU_MPUNCH_HBOX = [195, 100]
-RYU_HPUNCH_HBOX = [210, 100]
-RYU_LKICK_HBOX = [200, 400]
-RYU_MKICK_HBOX = [230, 100]
-RYU_HKICK_HBOX = [250, 100]
+DANIEL_LPUNCH_HBOX = [180, 100]
+DANIEL_MPUNCH_HBOX = [195, 100]
+DANIEL_HPUNCH_HBOX = [210, 100]
+DANIEL_LKICK_HBOX = [200, 400]
+DANIEL_MKICK_HBOX = [230, 100]
+DANIEL_HKICK_HBOX = [250, 100]
 
-RYU_CROUCH_PUNCH_HBOX = [180, 100]
-RYU_CROUCH_KICK_HBOX = [300, 100]
+DANIEL_CROUCH_PUNCH_HBOX = [180, 100]
+DANIEL_CROUCH_KICK_HBOX = [300, 100]
 
-RYU_AIR_PUNCH_HBOX = [150, 300]
-RYU_AIR_KICK_HBOX = [300, 300]
+DANIEL_AIR_PUNCH_HBOX = [150, 300]
+DANIEL_AIR_KICK_HBOX = [300, 300]
 
 # Knockback
-RYU_LPUNCH_KB = 1
-RYU_MPUNCH_KB = 3
-RYU_HPUNCH_KB = 6
-RYU_LKICK_KB = 2
-RYU_MKICK_KB = 4
-RYU_HKICK_KB = 6
+DANIEL_LPUNCH_KB = 1
+DANIEL_MPUNCH_KB = 3
+DANIEL_HPUNCH_KB = 6
+DANIEL_LKICK_KB = 2
+DANIEL_MKICK_KB = 4
+DANIEL_HKICK_KB = 6
 
-RYU_CROUCH_PUNCH_KB = 1
-RYU_CROUCH_KICK_KB = 3
+DANIEL_CROUCH_PUNCH_KB = 1
+DANIEL_CROUCH_KICK_KB = 3
 
-RYU_AIR_PUNCH_KB = 5
-RYU_AIR_KICK_KB = 12
+DANIEL_AIR_PUNCH_KB = 5
+DANIEL_AIR_KICK_KB = 12
 
-RYU_HADOUKEN_KB = 2
+DANIEL_HADOUKEN_KB = 2
 
 # Stun times
-RYU_LPUNCH_ST = 2
-RYU_MPUNCH_ST = 8
-RYU_HPUNCH_ST = 16
-RYU_LKICK_ST = 4
-RYU_MKICK_ST = 10
-RYU_HKICK_ST = 14
+DANIEL_LPUNCH_ST = 2
+DANIEL_MPUNCH_ST = 8
+DANIEL_HPUNCH_ST = 16
+DANIEL_LKICK_ST = 4
+DANIEL_MKICK_ST = 10
+DANIEL_HKICK_ST = 14
 
-RYU_CROUCH_PUNCH_ST = 3
-RYU_CROUCH_KICK_ST = 6
+DANIEL_CROUCH_PUNCH_ST = 3
+DANIEL_CROUCH_KICK_ST = 6
 
-RYU_AIR_PUNCH_ST = 8
-RYU_AIR_KICK_ST = 18
+DANIEL_AIR_PUNCH_ST = 8
+DANIEL_AIR_KICK_ST = 18
 
-RYU_HADOUKEN_ST = 5
+DANIEL_HADOUKEN_ST = 5
 
 # Damage
-RYU_LPUNCH_DMG = 6
-RYU_MPUNCH_DMG = 14
-RYU_HPUNCH_DMG = 17
-RYU_LKICK_DMG = 7
-RYU_MKICK_DMG = 13
-RYU_HKICK_DMG = 16
+DANIEL_LPUNCH_DMG = 6
+DANIEL_MPUNCH_DMG = 14
+DANIEL_HPUNCH_DMG = 17
+DANIEL_LKICK_DMG = 7
+DANIEL_MKICK_DMG = 13
+DANIEL_HKICK_DMG = 16
 
-RYU_CROUCH_PUNCH_DMG = 4
-RYU_CROUCH_KICK_DMG = 8
+DANIEL_CROUCH_PUNCH_DMG = 4
+DANIEL_CROUCH_KICK_DMG = 8
 
-RYU_AIR_PUNCH_DMG = 9
-RYU_AIR_KICK_DMG = 16
+DANIEL_AIR_PUNCH_DMG = 9
+DANIEL_AIR_KICK_DMG = 16
 
-RYU_HADOUKEN_DMG = 3
+DANIEL_HADOUKEN_DMG = 3
 
-RYU_HADOUKEN_SPEED = 15
-RYU_HADOUKEN_LEEWAY = 200  # How fast the inputs must be for multi step actions
+DANIEL_HADOUKEN_SPEED = 15
+DANIEL_HADOUKEN_LEEWAY = 200  # How fast the inputs must be for multi step actions
 
 # SFX
 def load_sound(path):
@@ -155,13 +155,13 @@ if not os.path.exists("./SFX"):
 if not os.path.exists("./SFX/Ryu"):
     os.makedirs("./SFX/Ryu")
 
-RYU_DEATH_SFX = load_sound("./SFX/Ryu/death.wav")
-RYU_HURT_SFX = load_sound("./SFX/Ryu/hurt.wav")
-RYU_JUMP_SFX = load_sound("./SFX/Ryu/jump.wav")
-RYU_HEAVY_SFX = load_sound("./SFX/Ryu/heavy.wav")
-RYU_MEDIUM_SFX = load_sound("./SFX/Ryu/medium.wav")
-RYU_LIGHT_SFX = load_sound("./SFX/Ryu/light.wav")
-RYU_HADOUKEN_SFX = load_sound("./SFX/Ryu/hadouken.mp3")
+DANIEL_DEATH_SFX = load_sound("./SFX/Ryu/death.wav")
+DANIEL_HURT_SFX = load_sound("./SFX/Ryu/hurt.wav")
+DANIEL_JUMP_SFX = load_sound("./SFX/Ryu/jump.wav")
+DANIEL_HEAVY_SFX = load_sound("./SFX/Ryu/heavy.wav")
+DANIEL_MEDIUM_SFX = load_sound("./SFX/Ryu/medium.wav")
+DANIEL_LIGHT_SFX = load_sound("./SFX/Ryu/light.wav")
+DANIEL_HADOUKEN_SFX = load_sound("./SFX/Ryu/hadouken.mp3")
 
 WILMA_HURT_SFX = load_sound("./SFX/Wilma/hurt.wav")
 WILMA_JUMP_SFX = load_sound("./SFX/Wilma/jump.wav")
