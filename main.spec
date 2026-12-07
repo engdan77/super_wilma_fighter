@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('stage.png', '.'), ('lib.py', '.'), ('settings.py', '.')],
+    datas=[('GFX', 'GFX'), ('lib.py', '.'), ('settings.py', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -35,5 +35,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['game_icon.png'],
+    icon=['GFX/game_icon.png'],
 )

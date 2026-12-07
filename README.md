@@ -1,6 +1,6 @@
 # Street Pyter
 
-![Hadouken](hadouken.png)
+![Hadouken](GFX/hadouken.png)
 
 A retro-style fighting game inspired by Street Fighter, built with Pygame.
 
@@ -88,7 +88,7 @@ The game follows an object-oriented design with the following core components:
 ├── lib.py          # Core utilities
 ├── settings.py     # Configuration
 └── assets/         # Game resources
-    └── stage.png   # Game background
+    └── GFX/stage.png  # Game background
 ```
 
 

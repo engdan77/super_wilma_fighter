@@ -606,7 +606,7 @@ class Ryu(Character):
         self.special_func = []
 
     def load_frames(self, size):
-        spritesheet = pygame.image.load("./daniel_spritesheet.png").convert_alpha()
+        spritesheet = pygame.image.load("./GFX/daniel_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def load_sfx(self):
@@ -758,7 +758,7 @@ class Ryu(Character):
 
 class Wilma(Ryu):
     def load_frames(self, size):
-        spritesheet = pygame.image.load("./wilma_spritesheet.png").convert_alpha()
+        spritesheet = pygame.image.load("./GFX/wilma_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def load_sfx(self):

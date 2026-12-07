@@ -119,7 +119,7 @@ except:
 
 # Load background
 try:
-    background = pygame.transform.scale(pygame.image.load("./stage.png").convert_alpha(), (1920, 1080))
+    background = pygame.transform.scale(pygame.image.load("./GFX/stage.png").convert_alpha(), (1920, 1080))
 except Exception as e:
     print(f"Warning: Could not load background: {e}")
     background = pygame.Surface((1920, 1080))

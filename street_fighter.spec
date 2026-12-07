@@ -7,8 +7,7 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        ('stage.png', '.'),
-        ('game_icon.png', '.'),
+        ('GFX', 'GFX'),
         ('lib.py', '.'),
         ('settings.py', '.'),
     ],
@@ -45,5 +44,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='game_icon.png'
+    icon='GFX/game_icon.png'
 ) 
