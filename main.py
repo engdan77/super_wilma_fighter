@@ -43,6 +43,12 @@ def draw_menu():
     disp.blit(menu_image, (0, 0))
     line_height = 100
     top = 1080 - 80 - line_height * len(MENU_ITEMS)
+    padding = 30
+    box_width = max(menu_font.size(item)[0] for item in MENU_ITEMS) + 2 * 60 + 2 * padding
+    box_height = line_height * len(MENU_ITEMS) + 2 * padding - (line_height - menu_font.get_height())
+    box = pygame.Rect(0, top - padding, box_width, box_height)
+    box.centerx = SCREEN_WIDTH // 2
+    pygame.draw.rect(disp, (0, 0, 0), box)
     for i, item in enumerate(MENU_ITEMS):
         text = menu_font.render(item, True, RED)
         x = SCREEN_WIDTH // 2 - text.get_width() // 2
