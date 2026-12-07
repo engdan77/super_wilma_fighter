@@ -62,8 +62,9 @@ def parse_spritesheet(spritesheet, cellsize, columns, rows, scale):
             location = (x * cellsize[0], y * cellsize[1])
             sprite = pygame.transform.scale(spritesheet.subsurface(pygame.Rect(location, cellsize)), scale)
             # Must trim sprites to get rid of padding
-            trimmed_sprite = pygame.Surface(sprite.get_bounding_rect().size, pygame.SRCALPHA)  # SRCALPHA makes background transparent
-            trimmed_sprite.blit(sprite, (0,0))
+            bounds = sprite.get_bounding_rect()
+            trimmed_sprite = pygame.Surface(bounds.size, pygame.SRCALPHA)  # SRCALPHA makes background transparent
+            trimmed_sprite.blit(sprite, (-bounds.x, -bounds.y))
             frames.append(trimmed_sprite)
     return frames
 
