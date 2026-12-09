@@ -28,3 +28,12 @@
 - Left Stick: Movement
 - ABXY + Bumpers: Attacks
 - Special moves work the same as keyboard
+
+## Running (uv)
+
+The source code lives in `src/`. Assets are loaded relative to the working directory, so run from there:
+
+```
+uv sync
+cd src && uv run game.py
+```

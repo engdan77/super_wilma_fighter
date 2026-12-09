@@ -35,4 +35,4 @@ ENV/
 
 # Misc
 .DS_Store
-Thumbs.db 
+Thumbs.db .venv/

@@ -9,6 +9,30 @@ from settings import *
 import random
 import os
 import sys
+import asyncio
+
+PYGAME_VERSION = pygame.version.ver
+PY2 = int(sys.version.split('.').pop(0)) == 2
+LOGGING = True
+
+# GAME_PATH is defined in settings.py
+LOG_FILE = GAME_PATH + '/log.txt'
+
+if os.path.exists(LOG_FILE):
+    os.unlink(LOG_FILE)
+
+
+def write_log(msg):
+    print(msg)
+    if not LOGGING:
+        return
+    with open(LOG_FILE, 'a') as f:
+        f.write(msg + '\n')
+
+
+# Game state
+MENU_ITEMS = ["1 Spelare", "2 Spelare", "Hjälp"]
+menu_index = 0
 
 # Initialize pygame
 pygame.init()
@@ -17,23 +41,14 @@ window = pygame.display.set_mode((640, 480))
 disp = pygame.Surface((1920, 1080))
 clock = pygame.time.Clock()
 
-# Game states
-MENU = 0
-GAME = 1
-GAME_OVER = 2
-HELP = 3
-current_state = MENU
-menu_index = 0
-MENU_ITEMS = ["1 Spelare", "2 Spelare", "Hjälp"]
-
 # Font setup
 font = pygame.font.Font(None, 74)
 small_font = pygame.font.Font(None, 36)
 
 try:
-    menu_image = pygame.transform.scale(pygame.image.load("./GFX/menu.png").convert(), (1920, 1080))
+    menu_image = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/menu.png").convert(), (1920, 1080))
 except Exception as e:
-    print(f"Warning: Could not load menu image: {e}")
+    print("Warning: Could not load menu image: {}".format(e))
     menu_image = pygame.Surface((1920, 1080))
     menu_image.fill((0, 0, 0))
 menu_font = pygame.font.Font(None, 90)
@@ -91,11 +106,11 @@ def load_wins_image(path):
     try:
         return pygame.transform.scale(pygame.image.load(path).convert(), (1920, 1080))
     except Exception as e:
-        print(f"Warning: Could not load {path}: {e}")
+        print("Warning: Could not load {}: {}".format(path, e))
         return None
 
-wilma_wins_image = load_wins_image("./GFX/wilma_wins.png")
-daniel_wins_image = load_wins_image("./GFX/daniel_wins.png")
+wilma_wins_image = load_wins_image(GAME_PATH + "/GFX/wilma_wins.png")
+daniel_wins_image = load_wins_image(GAME_PATH + "/GFX/daniel_wins.png")
 
 def draw_game_over(winner):
     # winner 1 = Player 1 (Wilma), winner 2 = Player 2 (Daniel)
@@ -104,7 +119,7 @@ def draw_game_over(winner):
         disp.blit(image, (0, 0))
         return
     disp.fill((0, 0, 0))
-    game_over = font.render(f"PLAYER {winner} WINS!", True, (255, 255, 255))
+    game_over = font.render("PLAYER {} WINS!".format(winner), True, (255, 255, 255))
     restart_text = small_font.render("PRESS ANY KEY TO PLAY AGAIN", True, (255, 255, 255))
     menu_text = small_font.render("PRESS ESC TO RETURN TO MENU", True, (255, 255, 255))
     disp.blit(game_over, (SCREEN_WIDTH//2 - game_over.get_width()//2, 300))
@@ -117,13 +132,13 @@ playersize = [144*5, 130*5]
 # Load all music into a list
 music = []
 try:
-    if not os.path.exists("./music"):
-        os.makedirs("./music")
-    for filename in os.listdir("./music"):
+    if not os.path.exists(GAME_PATH + "/music"):
+        os.makedirs(GAME_PATH + "/music")
+    for filename in os.listdir(GAME_PATH + "/music"):
         if filename == "fight_music.mp3":
-            music.append("./music/" + filename)
+            music.append(GAME_PATH + "/music/" + filename)
 except Exception as e:
-    print(f"Warning: Could not load music directory: {e}")
+    print("Warning: Could not load music directory: {}".format(e))
 
 # Start up music
 pygame.mixer.set_num_channels(2)
@@ -134,7 +149,7 @@ if music:
         pygame.mixer.music.play()
         pygame.mixer.music.set_endevent(MIDIIN)
     except Exception as e:
-        print(f"Warning: Could not play music: {e}")
+        print("Warning: Could not play music: {}".format(e))
 
 # Game is designed for keyboard + controller. Without controller both characters will be mirrors of each other
 try:
@@ -149,9 +164,9 @@ except:
 
 # Load background
 try:
-    background = pygame.transform.scale(pygame.image.load("./GFX/stage.png").convert_alpha(), (1920, 1080))
+    background = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/stage.png").convert_alpha(), (1920, 1080))
 except Exception as e:
-    print(f"Warning: Could not load background: {e}")
+    print("Warning: Could not load background: {}".format(e))
     background = pygame.Surface((1920, 1080))
     background.fill((0, 0, 0))
 
@@ -163,76 +178,91 @@ player2 = Daniel(False, None, [0, FLOOR], playersize, player1, disp)
 player2.player = 0  # Set player number for key binding
 player1.opponent = player2
 
+
 # Game loop
-running = True
-while running:
-    events = pygame.event.get()
-    for event in events:
-        if event.type == pygame.QUIT:
-            running = False
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                if current_state in (GAME_OVER, GAME, HELP):
-                    current_state = MENU
-                else:
-                    running = False
-            if current_state == MENU:
-                if event.key == pygame.K_UP:
-                    menu_index = (menu_index - 1) % len(MENU_ITEMS)
-                elif event.key == pygame.K_DOWN:
-                    menu_index = (menu_index + 1) % len(MENU_ITEMS)
-                elif event.key == pygame.K_SPACE:
-                    if menu_index == 2:
-                        current_state = HELP
+async def game_loop():
+    # Game states
+    MENU = 0
+    GAME = 1
+    GAME_OVER = 2
+    HELP = 3
+    current_state = MENU
+
+    global menu_index
+
+    running = True
+    while running:
+        events = pygame.event.get()
+        for event in events:
+            if event.type == pygame.QUIT:
+                running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    if current_state in (GAME_OVER, GAME, HELP):
+                        current_state = MENU
                     else:
-                        current_state = GAME
-                        player2.ai = (menu_index == 0)  # 1 Spelare: Daniel is computer controlled
-                        player2.ai_hold = 0
-                        player1.reset()
-                        player2.reset()
-            elif event.key == pygame.K_SPACE and current_state == HELP:
-                current_state = MENU
-            if current_state == GAME_OVER and event.key != pygame.K_ESCAPE and pygame.time.get_ticks() - game_over_time >= 2000:
-                current_state = GAME
-                player1.reset()
-                player2.reset()
-        # Randomly pick a new song once the current one finishes
-        if event.type == pygame.MIDIIN and music:
-            try:
-                pygame.mixer.music.load(random.choice(music))
-                pygame.mixer.music.set_volume(0.5)
-                pygame.mixer.music.play()
-                pygame.mixer.music.set_endevent(MIDIIN)
-            except Exception as e:
-                print(f"Warning: Could not play next song: {e}")
+                        running = False
+                if current_state == MENU:
+                    if event.key == pygame.K_UP:
+                        menu_index = (menu_index - 1) % len(MENU_ITEMS)
+                    elif event.key == pygame.K_DOWN:
+                        menu_index = (menu_index + 1) % len(MENU_ITEMS)
+                    elif event.key == pygame.K_SPACE:
+                        if menu_index == 2:
+                            current_state = HELP
+                        else:
+                            current_state = GAME
+                            player2.ai = (menu_index == 0)  # 1 Spelare: Daniel is computer controlled
+                            player2.ai_hold = 0
+                            player1.reset()
+                            player2.reset()
+                elif event.key == pygame.K_SPACE and current_state == HELP:
+                    current_state = MENU
+                if current_state == GAME_OVER and event.key != pygame.K_ESCAPE and pygame.time.get_ticks() - game_over_time >= 2000:
+                    current_state = GAME
+                    player1.reset()
+                    player2.reset()
+            # Randomly pick a new song once the current one finishes
+            if event.type == pygame.MIDIIN and music:
+                try:
+                    pygame.mixer.music.load(random.choice(music))
+                    pygame.mixer.music.set_volume(0.5)
+                    pygame.mixer.music.play()
+                    pygame.mixer.music.set_endevent(MIDIIN)
+                except Exception as e:
+                    print("Warning: Could not play next song: {}".format(e))
 
-    if current_state == MENU:
-        draw_menu()
-    elif current_state == HELP:
-        draw_help()
-    elif current_state == GAME:
-        disp.blit(background, (0,0))
-        player1.attack()
-        player2.attack()
-        player1.update()
-        player2.update()
-        player1.move()
-        player2.move()
-        draw_hpbar(disp, player1, player2)
-        
-        # Check for game over
-        if player1.health <= 0 or player2.health <= 0:
-            current_state = GAME_OVER
-            game_over_time = pygame.time.get_ticks()
-            winner = 2 if player1.health <= 0 else 1
-    elif current_state == GAME_OVER:
-        draw_game_over(winner)
+        if current_state == MENU:
+            draw_menu()
+        elif current_state == HELP:
+            draw_help()
+        elif current_state == GAME:
+            disp.blit(background, (0,0))
+            player1.attack()
+            player2.attack()
+            player1.update()
+            player2.update()
+            player1.move()
+            player2.move()
+            draw_hpbar(disp, player1, player2)
 
-    pygame.transform.scale(disp, window.get_size(), window)
-    pygame.display.flip()
-    clock.tick(60)
+            # Check for game over
+            if player1.health <= 0 or player2.health <= 0:
+                current_state = GAME_OVER
+                game_over_time = pygame.time.get_ticks()
+                winner = 2 if player1.health <= 0 else 1
+        elif current_state == GAME_OVER:
+            draw_game_over(winner)
 
-pygame.quit()
-sys.exit()
+        pygame.transform.scale(disp, window.get_size(), window)
+        pygame.display.flip()
+        clock.tick(60)
+        await asyncio.sleep(0)
 
+    pygame.quit()
+    sys.exit()
+
+if __name__ == "__main__":
+    if not PY2:
+        asyncio.run(game_loop())
 

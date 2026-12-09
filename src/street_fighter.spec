@@ -1,28 +1,37 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+block_cipher = None
 
 a = Analysis(
-    ['main.py'],
+    ['game.py'],
     pathex=[],
     binaries=[],
-    datas=[('GFX', 'GFX'), ('lib.py', '.'), ('settings.py', '.')],
-    hiddenimports=[],
+    datas=[
+        ('GFX', 'GFX'),
+        ('lib.py', '.'),
+        ('settings.py', '.'),
+    ],
+    hiddenimports=['pygame'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
     excludes=[],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
     noarchive=False,
-    optimize=0,
 )
-pyz = PYZ(a.pure)
+
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
 exe = EXE(
     pyz,
     a.scripts,
     a.binaries,
+    a.zipfiles,
     a.datas,
     [],
-    name='main',
+    name='Street Fighter Pygame Clone',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -35,5 +44,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['GFX/game_icon.png'],
-)
+    icon='GFX/game_icon.png'
+) 

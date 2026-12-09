@@ -656,7 +656,7 @@ class Daniel(Character):
         self.special_func = []
 
     def load_frames(self, size):
-        spritesheet = pygame.image.load("./GFX/daniel_spritesheet.png").convert_alpha()
+        spritesheet = pygame.image.load(GAME_PATH + "/GFX/daniel_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def load_sfx(self):
@@ -808,7 +808,7 @@ class Daniel(Character):
 
 class Wilma(Daniel):
     def load_frames(self, size):
-        spritesheet = pygame.image.load("./GFX/wilma_spritesheet.png").convert_alpha()
+        spritesheet = pygame.image.load(GAME_PATH + "/GFX/wilma_spritesheet.png").convert_alpha()
         return parse_spritesheet(spritesheet, [144, 130], 14, 15, size)
 
     def load_sfx(self):

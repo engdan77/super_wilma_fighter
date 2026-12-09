@@ -1,3 +1,4 @@
+import os
 import pygame
 
 # Create a 32x32 surface
@@ -10,4 +11,4 @@ pygame.draw.line(icon, (255, 255, 255), (12, 12), (20, 20), 2)  # White cross
 pygame.draw.line(icon, (255, 255, 255), (20, 12), (12, 20), 2)
 
 # Save the icon
-pygame.image.save(icon, "GFX/game_icon.png") 
+pygame.image.save(icon, os.path.dirname(os.path.realpath(__file__)) + "/GFX/game_icon.png")

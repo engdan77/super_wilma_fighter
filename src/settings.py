@@ -2,6 +2,8 @@ from pygame.mixer import Sound, init
 from pygame.locals import *
 import os
 
+GAME_PATH = os.path.dirname(os.path.realpath(__file__))
+
 init()
 
 # Controls for keyboard (Player 1)
@@ -144,16 +146,16 @@ DANIEL_HADOUKEN_LEEWAY = 200  # How fast the inputs must be for multi step actio
 # SFX
 def load_sound(path):
     try:
-        return Sound(path)
+        return Sound(GAME_PATH + '/' + path)
     except:
-        print(f"Warning: Could not load sound file {path}")
+        print("Warning: Could not load sound file {}".format(path))
         return None
 
 # Create SFX directory if it doesn't exist
-if not os.path.exists("./SFX"):
-    os.makedirs("./SFX")
-if not os.path.exists("SFX/Daniel"):
-    os.makedirs("SFX/Daniel")
+if not os.path.exists(GAME_PATH + "/SFX"):
+    os.makedirs(GAME_PATH + "/SFX")
+if not os.path.exists(GAME_PATH + "/SFX/Daniel"):
+    os.makedirs(GAME_PATH + "/SFX/Daniel")
 
 DANIEL_DEATH_SFX = load_sound("SFX/Daniel/death.wav")
 DANIEL_HURT_SFX = load_sound("SFX/Daniel/hurt.wav")
@@ -163,12 +165,12 @@ DANIEL_MEDIUM_SFX = load_sound("SFX/Daniel/medium.wav")
 DANIEL_LIGHT_SFX = load_sound("SFX/Daniel/light.wav")
 DANIEL_HADOUKEN_SFX = load_sound("SFX/Daniel/hadouken.mp3")
 
-WILMA_HURT_SFX = load_sound("./SFX/Wilma/hurt.wav")
-WILMA_JUMP_SFX = load_sound("./SFX/Wilma/jump.wav")
-WILMA_HEAVY_SFX = load_sound("./SFX/Wilma/heavy.wav")
-WILMA_MEDIUM_SFX = load_sound("./SFX/Wilma/medium.wav")
-WILMA_LIGHT_SFX = load_sound("./SFX/Wilma/light.wav")
-WILMA_HADOUKEN_SFX = load_sound("./SFX/Wilma/hadouken.mp3")
+WILMA_HURT_SFX = load_sound("SFX/Wilma/hurt.wav")
+WILMA_JUMP_SFX = load_sound("SFX/Wilma/jump.wav")
+WILMA_HEAVY_SFX = load_sound("SFX/Wilma/heavy.wav")
+WILMA_MEDIUM_SFX = load_sound("SFX/Wilma/medium.wav")
+WILMA_LIGHT_SFX = load_sound("SFX/Wilma/light.wav")
+WILMA_HADOUKEN_SFX = load_sound("SFX/Wilma/hadouken.mp3")
 
 
 

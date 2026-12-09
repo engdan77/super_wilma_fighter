@@ -3,7 +3,7 @@
 block_cipher = None
 
 a = Analysis(
-    ['main.py'],
+    ['game.py'],
     pathex=[],
     binaries=[],
     datas=[
