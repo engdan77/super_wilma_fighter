@@ -6,7 +6,7 @@
 # Make directories for Buildozer recipes etc
 mkdir -p game/p4a-recipes/pygame-ce/
 mv -f buildozer.spec game/buildozer.spec
-mv -f -r ../src/wilmut_invader/* game/
+mv -f -r ../src/* game/
 mv -f pygame-ce-recipe.py game/p4a-recipes/pygame-ce/__init__.py
 
 # Build Docker image
