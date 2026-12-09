@@ -58,44 +58,34 @@ def draw_menu():
             arrow = menu_font.render("<", True, RED)
             disp.blit(arrow, (x + text.get_width() + 20, y))
 
+help_font = pygame.font.Font(None, 56)
+help_title_font = pygame.font.Font(None, 120)
+
 def draw_help():
     disp.fill((0, 0, 0))
-    title = font.render("Street Fighter Pygame Clone", True, (255, 255, 255))
-    start_text = small_font.render("Press SPACE to Start", True, (255, 255, 255))
-    
-    # Basic controls
-    controls_title = small_font.render("Basic Controls:", True, (255, 255, 255))
-    p1_controls = small_font.render("Player 1 (Wilma): Arrow Keys + Space/L-Ctrl/L-Shift/L-Alt/E/T", True, (255, 255, 255))
-    p2_controls = small_font.render("Player 2 (Daniel): WASD + UIOJKL", True, (255, 255, 255))
-    
-    # Special moves
-    special_title = small_font.render("Special Moves:", True, (255, 255, 255))
-    hadouken = small_font.render("Hadouken: Down, Down-Forward, Forward + Punch", True, (255, 255, 255))
-    shoryuken = small_font.render("Shoryuken: Forward, Down, Down-Forward + Punch", True, (255, 255, 255))
-    
-    # Attack descriptions
-    attack_title = small_font.render("Attack Buttons:", True, (255, 255, 255))
-    p1_attacks = small_font.render("Player 1 (Wilma): Space=Low Punch, L-Ctrl=Medium Punch, L-Shift=High Punch, L-Alt=Low Kick, E=Medium Kick, T=High Kick", True, (255, 255, 255))
-    p2_attacks = small_font.render("Player 2 (Daniel): U=Low Punch, I=Medium Punch, O=High Punch, J=Low Kick, K=Medium Kick, L=High Kick", True, (255, 255, 255))
-    
-    # Draw all elements
-    disp.blit(title, (SCREEN_WIDTH//2 - title.get_width()//2, 100))
-    disp.blit(start_text, (SCREEN_WIDTH//2 - start_text.get_width()//2, 200))
-    
-    # Basic controls
-    disp.blit(controls_title, (SCREEN_WIDTH//2 - controls_title.get_width()//2, 300))
-    disp.blit(p1_controls, (SCREEN_WIDTH//2 - p1_controls.get_width()//2, 350))
-    disp.blit(p2_controls, (SCREEN_WIDTH//2 - p2_controls.get_width()//2, 400))
-    
-    # Attack descriptions
-    disp.blit(attack_title, (SCREEN_WIDTH//2 - attack_title.get_width()//2, 450))
-    disp.blit(p1_attacks, (SCREEN_WIDTH//2 - p1_attacks.get_width()//2, 500))
-    disp.blit(p2_attacks, (SCREEN_WIDTH//2 - p2_attacks.get_width()//2, 550))
-    
-    # Special moves
-    disp.blit(special_title, (SCREEN_WIDTH//2 - special_title.get_width()//2, 600))
-    disp.blit(hadouken, (SCREEN_WIDTH//2 - hadouken.get_width()//2, 650))
-    disp.blit(shoryuken, (SCREEN_WIDTH//2 - shoryuken.get_width()//2, 700))
+    white = (255, 255, 255)
+    title = help_title_font.render("Super Wilma Fighter", True, white)
+    disp.blit(title, (SCREEN_WIDTH//2 - title.get_width()//2, 60))
+
+    lines = [
+        ("Styrning:", True),
+        ("Wilma (höger): Piltangenter för att röra sig", False),
+        ("Daniel (vänster): W A S D för att röra sig", False),
+        ("Attacker:", True),
+        ("Wilma: Mellanslag = Lågt slag, Vänster Ctrl = Medelslag, Vänster Skift = Högt slag", False),
+        ("Wilma: Vänster Alt = Låg spark, E = Medelspark, T = Hög spark", False),
+        ("Daniel: U = Lågt slag, I = Medelslag, O = Högt slag", False),
+        ("Daniel: J = Låg spark, K = Medelspark, L = Hög spark", False),
+        ("Specialattack:", True),
+        ("Hadouken: Ner, Ner-Framåt, Framåt + Slag", False),
+        ("Tryck ESC eller Mellanslag för att gå tillbaka", True),
+    ]
+    y = 220
+    for text, heading in lines:
+        if text:
+            surf = help_font.render(text, True, RED if heading else white)
+            disp.blit(surf, (SCREEN_WIDTH//2 - surf.get_width()//2, y))
+        y += 65
 
 def load_wins_image(path):
     try:
