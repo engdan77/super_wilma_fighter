@@ -13,13 +13,13 @@ cp pygame-ce-recipe.py game/p4a-recipes/pygame-ce/__init__.py
 # docker build --tag=kivy/buildozer .
 
 # Build Docker image macos
-docker buildx build --platform=linux/amd64 --tag=kivy/buildozer .
+# docker buildx build --platform=linux/amd64 --tag=kivy/buildozer .
 
+docker pull kivy/buildozer:latest
 
 # Create docker
 mkdir -p docker/{buildozer,gradle}
 docker run -it --rm \
-    -u "$(id -u):$(id -g)" \
     -v "$(pwd)/docker/buildozer":/home/user/.buildozer \
     -v "$(pwd)/docker/gradle":/home/user/.gradle \
     -v "$(pwd)/game":/home/user/hostcwd \
