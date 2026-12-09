@@ -9,8 +9,12 @@ cp buildozer.spec game/buildozer.spec
 cp -r ../src/* game/
 cp pygame-ce-recipe.py game/p4a-recipes/pygame-ce/__init__.py
 
-# Build Docker image
-docker build --tag=kivy/buildozer .
+# Build Docker image x86
+# docker build --tag=kivy/buildozer .
+
+# Build Docker image macos
+docker buildx build --platform=linux/amd64 --tag=kivy/buildozer .
+
 
 # Create docker
 mkdir -p docker/{buildozer,gradle}
@@ -21,6 +25,7 @@ docker run -it --rm \
     -v "$(pwd)/game":/home/user/hostcwd \
     kivy/buildozer -v android debug
 
-  echo "apk written to $(pwd)/game/bin"
-  mv $(pwd)/game/bin/*.apk .
-  rm -rf -v $(pwd)/game
+echo "--------------------------------"
+echo "apk written to $(pwd)/game/bin"
+mv $(pwd)/game/bin/*.apk .
+rm -rf -v $(pwd)/game
