@@ -102,11 +102,11 @@ def build_port(
         Path(__file__).parent, help='Path to the source code'
     ),
     image_file: Path = typer.Option(
-        Path(__file__).parent / '../../assets/screen.png',
+        Path(__file__).parent / '../assets/screen.png',
         help='PNG with 256x360 resolution',
     ),
     readme_file: Path = typer.Option(
-        Path(__file__).parent / '../../README.md', help='The README.md'
+        Path(__file__).parent / '../README.md', help='The README.md'
     ),
     main_python_file: str = typer.Option(
         'main.py', help='The main python file to start'
