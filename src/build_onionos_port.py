@@ -97,7 +97,7 @@ def create_shortcut(
 @app.command()
 def build_port(
     target_dir: Path,
-    game_name: str = 'Super Wilmut Fighter',
+    game_name: str = 'Super Wilma Fighter',
     source_files_path: Path = typer.Option(
         Path(__file__).parent, help='Path to the source code'
     ),
