@@ -14,11 +14,11 @@ def draw_hpbar(disp, player1, player2):
     
     # Player 1 health bar - moved 400px from left edge
     p1_x = 250
-    p1_health = max(0, player1.health / TOTAL_HEALTH * bar_width)
+    p1_health = max(0, player1.health / float(TOTAL_HEALTH) * bar_width)
     
     # Player 2 health bar - moved 400px from right edge
     p2_x = disp.get_width() - bar_width - 250
-    p2_health = max(0, player2.health / TOTAL_HEALTH * bar_width)
+    p2_health = max(0, player2.health / float(TOTAL_HEALTH) * bar_width)
     
     # Draw health bar borders
     pygame.draw.rect(disp, (255, 255, 255), pygame.Rect(p1_x - border_width, bar_y - border_width, bar_width + border_width*2, bar_height + border_width*2))
@@ -194,7 +194,7 @@ class Character(pygame.sprite.Sprite):
         else:
             return self.keyboard_input(held)
 
-    def move(self, *, jump_side_frames, jump_frames, walk_right_frames, walk_left_frames, crouching_frames, crouch_up_frames, jump_sfx):
+    def move(self, jump_side_frames, jump_frames, walk_right_frames, walk_left_frames, crouching_frames, crouch_up_frames, jump_sfx):
         dx = 0
         dy = 0
 
@@ -323,7 +323,7 @@ class Character(pygame.sprite.Sprite):
         self.rect.x += dx
         self.rect.y += dy
 
-    def attack(self, keys, *, lpunch_hbox, lpunch_kb, lpunch_st, lpunch_frames, lpunch_rect, lpunch_index, lpunch_dmg, lpunch_sfx, mpunch_hbox, mpunch_kb, mpunch_st, mpunch_frames, mpunch_rect, mpunch_index, mpunch_dmg, mpunch_sfx,
+    def attack(self, keys, lpunch_hbox, lpunch_kb, lpunch_st, lpunch_frames, lpunch_rect, lpunch_index, lpunch_dmg, lpunch_sfx, mpunch_hbox, mpunch_kb, mpunch_st, mpunch_frames, mpunch_rect, mpunch_index, mpunch_dmg, mpunch_sfx,
                hpunch_hbox, hpunch_kb, hpunch_st, hpunch_frames, hpunch_rect, hpunch_index, hpunch_dmg, hpunch_sfx, lkick_hbox, lkick_kb, lkick_st, lkick_frames, lkick_rect, lkick_index, lkick_dmg, lkick_sfx,
                mkick_hbox, mkick_kb, mkick_st, mkick_frames, mkick_rect, mkick_index, mkick_dmg, mkick_sfx, hkick_hbox, hkick_kb, hkick_st, hkick_frames, hkick_rect, hkick_index, hkick_dmg, hkick_sfx,
 
@@ -634,7 +634,7 @@ class Character(pygame.sprite.Sprite):
 # Inherits from Character
 class Daniel(Character):
     def __init__(self, flip, controller, coord, size, opponent, disp):
-        super().__init__(flip, controller, size, opponent, disp)
+        super(Daniel, self).__init__(flip, controller, size, opponent, disp)
         self.rect = pygame.Rect(coord, size)
         self.frames = self.load_frames(size)
         self.sfx = self.load_sfx()
@@ -681,7 +681,7 @@ class Daniel(Character):
 
     # Inherits from move, specifying animations
     def move(self):
-        super().move(jump_side_frames=eval(DANIEL_JUMP_SIDE), jump_frames=eval(DANIEL_JUMP_STRAIGHT), walk_right_frames=cycle(add_delay(self.frames[15:20], 5)),
+        super(Daniel, self).move(jump_side_frames=eval(DANIEL_JUMP_SIDE), jump_frames=eval(DANIEL_JUMP_STRAIGHT), walk_right_frames=cycle(add_delay(self.frames[15:20], 5)),
                      walk_left_frames=cycle(add_delay(self.frames[21:27], 5)), crouching_frames=chain(iter((self.frames[34], None, self.frames[35])), cycle((None,))),
                      crouch_up_frames=iter((self.frames[34],None)), jump_sfx=self.sfx['JUMP'])
 
@@ -783,7 +783,7 @@ class Daniel(Character):
             self.specials['hadouken_time'] = time
 
         # Animation and attack data
-        super().attack(keys, lpunch_hbox=DANIEL_LPUNCH_HBOX, lpunch_kb=DANIEL_LPUNCH_KB, lpunch_st=DANIEL_LPUNCH_ST, lpunch_frames=eval(DANIEL_LPUNCH),
+        super(Daniel, self).attack(keys, lpunch_hbox=DANIEL_LPUNCH_HBOX, lpunch_kb=DANIEL_LPUNCH_KB, lpunch_st=DANIEL_LPUNCH_ST, lpunch_frames=eval(DANIEL_LPUNCH),
                        lpunch_rect=self.frames[12], lpunch_index=47, lpunch_dmg=DANIEL_LPUNCH_DMG, lpunch_sfx=self.sfx['LIGHT'], hit_frame_final_index=140, mpunch_hbox=DANIEL_MPUNCH_HBOX, mpunch_kb=DANIEL_MPUNCH_KB, mpunch_st=DANIEL_MPUNCH_ST,
                        mpunch_frames=eval(DANIEL_MPUNCH), mpunch_rect=self.frames[12], mpunch_index=50, mpunch_dmg=DANIEL_MPUNCH_DMG, mpunch_sfx=self.sfx['MEDIUM'], hpunch_hbox=DANIEL_HPUNCH_HBOX, hpunch_kb=DANIEL_HPUNCH_KB, hpunch_st=DANIEL_HPUNCH_KB,
                        hpunch_frames=eval(DANIEL_HPUNCH), hpunch_rect=self.frames[12], hpunch_index=52, hpunch_dmg=DANIEL_HPUNCH_DMG, hpunch_sfx=self.sfx['HEAVY'], lkick_hbox=DANIEL_LKICK_HBOX, lkick_kb=DANIEL_LKICK_KB, lkick_st=DANIEL_LKICK_ST,
@@ -802,7 +802,7 @@ class Daniel(Character):
 
     # Extends character.hit, and plays hit sound
     def hit(self, dmg, stuntime, knockback, hit_frame_final_index):
-        super().hit(dmg, stuntime, knockback, hit_frame_final_index)
+        super(Daniel, self).hit(dmg, stuntime, knockback, hit_frame_final_index)
         self.channel.play(self.sfx['HURT'])
 
 

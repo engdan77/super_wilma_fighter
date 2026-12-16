@@ -4,6 +4,7 @@
 #     "pygame",
 # ]
 # ///
+import io
 import sys
 import os
 import traceback
@@ -34,7 +35,7 @@ def get_source_dir():
 def get_namespace_from_source(file='game.py', python2=False):
     source_dir = get_source_dir()
     game_file = os.path.join(source_dir, file)
-    source_code = open(game_file).read()
+    source_code = io.open(game_file, encoding="utf-8").read()
     if python2:
         source_code = py2to3(source_code)
     ns = dict()
@@ -79,7 +80,7 @@ def start():
         except Exception as err:
             pygame_version = pygame.version.ver
             error_class = err.__class__.__name__
-            detail = err.args[0]
+            detail = str(err)
             cl, exc, tb = sys.exc_info()
             line_number = traceback.extract_tb(tb)[-1][1]
             print('Writing crash report to ' + crash_fn + ' ...')

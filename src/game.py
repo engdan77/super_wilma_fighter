@@ -31,7 +31,7 @@ def write_log(msg):
 
 
 # Game state
-MENU_ITEMS = ["1 Spelare", "2 Spelare", "Hjälp"]
+MENU_ITEMS = ["1 Spelare", "2 Spelare", u"Hjälp"]
 menu_index = 0
 
 # Initialize pygame
@@ -84,16 +84,16 @@ def draw_help():
 
     lines = [
         ("Styrning:", True),
-        ("Wilma (höger): Piltangenter för att röra sig", False),
-        ("Daniel (vänster): W A S D för att röra sig", False),
+        (u"Wilma (höger): Piltangenter för att röra sig", False),
+        (u"Daniel (vänster): W A S D för att röra sig", False),
         ("Attacker:", True),
-        ("Wilma: Mellanslag = Lågt slag, Vänster Ctrl = Medelslag, Vänster Skift = Högt slag", False),
-        ("Wilma: Vänster Alt = Låg spark, E = Medelspark, T = Hög spark", False),
-        ("Daniel: U = Lågt slag, I = Medelslag, O = Högt slag", False),
-        ("Daniel: J = Låg spark, K = Medelspark, L = Hög spark", False),
+        (u"Wilma: Mellanslag = Lågt slag, Vänster Ctrl = Medelslag, Vänster Skift = Högt slag", False),
+        (u"Wilma: Vänster Alt = Låg spark, E = Medelspark, T = Hög spark", False),
+        (u"Daniel: U = Lågt slag, I = Medelslag, O = Högt slag", False),
+        (u"Daniel: J = Låg spark, K = Medelspark, L = Hög spark", False),
         ("Specialattack:", True),
-        ("Hadouken: Ner, Ner-Framåt, Framåt + Slag", False),
-        ("Tryck ESC eller Mellanslag för att gå tillbaka", True),
+        (u"Hadouken: Ner, Ner-Framåt, Framåt + Slag", False),
+        (u"Tryck ESC eller Mellanslag för att gå tillbaka", True),
     ]
     y = 220
     for text, heading in lines:
