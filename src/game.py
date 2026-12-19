@@ -13,13 +13,14 @@ import asyncio
 
 PYGAME_VERSION = pygame.version.ver
 PY2 = int(sys.version.split('.').pop(0)) == 2
-LOGGING = True
+WEB = sys.platform == "emscripten"
+LOGGING = not WEB
 
 # GAME_PATH is defined in settings.py
 LOG_FILE = GAME_PATH + '/log.txt'
 CRASH_FILE = GAME_PATH + '/crash_report.log'
 
-if os.path.exists(LOG_FILE):
+if not WEB and os.path.exists(LOG_FILE):
     os.unlink(LOG_FILE)
 
 
@@ -199,6 +200,24 @@ async def game_loop():
     current_state = MENU
 
     global menu_index
+
+    if WEB:
+        # Browsers require a user gesture before audio can play
+        waiting = True
+        while waiting:
+            for event in pygame.event.get():
+                if event.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN, pygame.FINGERDOWN):
+                    waiting = False
+            disp.fill((0, 0, 0))
+            prompt = font.render("CLICK OR PRESS A KEY TO START", True, (255, 255, 255))
+            disp.blit(prompt, (SCREEN_WIDTH // 2 - prompt.get_width() // 2, 500))
+            pygame.transform.scale(disp, window.get_size(), window)
+            pygame.display.flip()
+            await asyncio.sleep(0)
+        try:
+            pygame.mixer.init()
+        except Exception as e:
+            write_log("Warning: mixer init failed: {}".format(e))
 
     running = True
     while running:

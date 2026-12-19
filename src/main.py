@@ -131,6 +131,15 @@ def start():
         write_crash_report(crash_fn, stage, err)
 
 
-if __name__ == '__main__':
+async def web_main():
+    # pygbag entry: import the game directly (no exec, chdir or file logging)
+    import game
+    await game.game_loop()
+
+
+if sys.platform == 'emscripten':
+    import asyncio
+    asyncio.run(web_main())
+elif __name__ == '__main__':
     start()
 

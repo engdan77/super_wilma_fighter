@@ -155,10 +155,11 @@ def load_sound(path):
         return None
 
 # Create SFX directory if it doesn't exist
-if not os.path.exists(GAME_PATH + "/SFX"):
-    os.makedirs(GAME_PATH + "/SFX")
-if not os.path.exists(GAME_PATH + "/SFX/Daniel"):
-    os.makedirs(GAME_PATH + "/SFX/Daniel")
+if sys.platform != "emscripten":
+    if not os.path.exists(GAME_PATH + "/SFX"):
+        os.makedirs(GAME_PATH + "/SFX")
+    if not os.path.exists(GAME_PATH + "/SFX/Daniel"):
+        os.makedirs(GAME_PATH + "/SFX/Daniel")
 
 DANIEL_DEATH_SFX = load_sound("SFX/Daniel/death.ogg")
 DANIEL_HURT_SFX = load_sound("SFX/Daniel/hurt.ogg")

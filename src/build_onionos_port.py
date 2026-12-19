@@ -99,7 +99,7 @@ def build_port(
     target_dir: Path,
     game_name: str = 'Super Wilma Fighter',
     source_files_path: Path = typer.Option(
-        Path(__file__).parent, help='Path to the source code'
+        Path(__file__).parent.parent / 'onionos_src', help='Path to the source code'
     ),
     image_file: Path = typer.Option(
         Path(__file__).parent / '../assets/screen.png',

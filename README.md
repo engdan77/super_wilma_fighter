@@ -37,3 +37,31 @@ The source code lives in `src/`. Assets are loaded relative to the working direc
 uv sync
 cd src && uv run game.py
 ```
+
+## Web (WASM via pygbag)
+
+`src/` is the line that is built for the browser (and later Android). It runs under [pygbag](https://pygame-web.github.io):
+
+```
+uv sync
+uv run pygbag src          # build and serve on http://localhost:8000
+uv run pygbag --build src  # build only, output in src/build/web
+```
+
+The game starts after a click or key press (browsers require a user gesture for audio).
+
+## OnionOS port
+
+The OnionOS port (Python 2 / old PyGame) is built from the frozen copy in `onionos_src/`, which must not receive WASM/Android changes (see `onionos_src/FROZEN.md`). The git tag `onionos-last-working` marks the original state.
+
+```
+uv run src/build_onionos_port.py /path/to/sdcard
+```
+
+## Publishing to GitHub Pages
+
+`.github/workflows/pages.yml` builds the pygbag bundle and deploys it on every push to `main`.
+One-time setup: GitHub repo -> Settings -> Pages -> Source: **GitHub Actions**.
+The site is served at `https://<user>.github.io/<repo>/` (relative paths, so the sub-path works).
+
+The deployed site is an installable PWA (manifest, icons and service worker are added by `tools/make_pwa.py`). See `docs/android.md` for building an Android app from it.
