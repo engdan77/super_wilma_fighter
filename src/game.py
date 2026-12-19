@@ -51,6 +51,9 @@ if PY2 or sys.platform == "emscripten":
     window = pygame.display.set_mode((640, 480))
 else:
     window = pygame.display.set_mode(disp.get_size(), pygame.SCALED | pygame.FULLSCREEN)
+if WEB:
+    # Match the canvas pixel format so transform.scale(disp, ..., window) works
+    disp = disp.convert()
 clock = pygame.time.Clock()
 write_log('Boot: pygame display ready; window={}x{} internal={}x{}'.format(window.get_width(), window.get_height(), disp.get_width(), disp.get_height()))
 
