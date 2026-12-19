@@ -45,8 +45,11 @@ menu_index = 0
 write_log('Boot: initializing pygame')
 pygame.init()
 pygame.display.set_caption("Super Wilma Fighter")
-window = pygame.display.set_mode((640, 480))
 disp = pygame.Surface((1920, 1080))
+if PY2 or sys.platform == "emscripten":
+    window = pygame.display.set_mode((640, 480))
+else:
+    window = pygame.display.set_mode(disp.get_size(), pygame.SCALED | pygame.FULLSCREEN)
 clock = pygame.time.Clock()
 write_log('Boot: pygame display ready; window={}x{} internal={}x{}'.format(window.get_width(), window.get_height(), disp.get_width(), disp.get_height()))
 
