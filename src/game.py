@@ -192,6 +192,14 @@ player1.opponent = player2
 write_log('Boot: player objects ready')
 
 
+def present():
+    if WEB:
+        # Scale into a new surface, then blit: avoids the format-compatibility check on the canvas
+        window.blit(pygame.transform.scale(disp, window.get_size()), (0, 0))
+    else:
+        pygame.transform.scale(disp, window.get_size(), window)
+
+
 # Game loop
 async def game_loop():
     write_log('Boot: entering game loop')
@@ -214,7 +222,7 @@ async def game_loop():
             disp.fill((0, 0, 0))
             prompt = font.render("CLICK OR PRESS A KEY TO START", True, (255, 255, 255))
             disp.blit(prompt, (SCREEN_WIDTH // 2 - prompt.get_width() // 2, 500))
-            pygame.transform.scale(disp, window.get_size(), window)
+            present()
             pygame.display.flip()
             await asyncio.sleep(0)
         try:
@@ -278,7 +286,7 @@ async def game_loop():
         elif current_state == GAME_OVER:
             draw_game_over(winner)
 
-        pygame.transform.scale(disp, window.get_size(), window)
+        present()
         pygame.display.flip()
         clock.tick(60)
         await asyncio.sleep(0)
