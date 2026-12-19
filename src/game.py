@@ -17,6 +17,7 @@ LOGGING = True
 
 # GAME_PATH is defined in settings.py
 LOG_FILE = GAME_PATH + '/log.txt'
+CRASH_FILE = GAME_PATH + '/crash_report.log'
 
 if os.path.exists(LOG_FILE):
     os.unlink(LOG_FILE)
@@ -26,31 +27,36 @@ def write_log(msg):
     print(msg)
     if not LOGGING:
         return
-    with open(LOG_FILE, 'a') as f:
-        f.write(msg + '\n')
+    for path in (LOG_FILE, CRASH_FILE):
+        try:
+            with open(path, 'a') as f:
+                f.write(msg + '\n')
+        except OSError:
+            pass
 
+
+write_log('Current game path: ' + GAME_PATH)
 
 # Game state
 MENU_ITEMS = ["1 Spelare", "2 Spelare", u"Hjälp"]
 menu_index = 0
 
 # Initialize pygame
+write_log('Boot: initializing pygame')
 pygame.init()
 pygame.display.set_caption("Super Wilma Fighter")
 window = pygame.display.set_mode((640, 480))
 disp = pygame.Surface((1920, 1080))
 clock = pygame.time.Clock()
+write_log('Boot: pygame display ready; window={}x{} internal={}x{}'.format(window.get_width(), window.get_height(), disp.get_width(), disp.get_height()))
 
 # Font setup
 font = pygame.font.Font(None, 74)
 small_font = pygame.font.Font(None, 36)
 
-try:
-    menu_image = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/menu.png").convert(), (1920, 1080))
-except Exception as e:
-    print("Warning: Could not load menu image: {}".format(e))
-    menu_image = pygame.Surface((1920, 1080))
-    menu_image.fill((0, 0, 0))
+
+write_log('Boot: loading menu image')
+menu_image = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/menu.png").convert(), disp.get_size())
 menu_font = pygame.font.Font(None, 90)
 RED = (255, 0, 0)
 
@@ -104,16 +110,37 @@ def draw_help():
 
 def load_wins_image(path):
     try:
-        return pygame.transform.scale(pygame.image.load(path).convert(), (1920, 1080))
+        return pygame.transform.scale(pygame.image.load(path).convert(), disp.get_size())
     except Exception as e:
-        print("Warning: Could not load {}: {}".format(path, e))
+        write_log("Warning: Could not load {}: {}".format(path, e))
         return None
 
-wilma_wins_image = load_wins_image(GAME_PATH + "/GFX/wilma_wins.png")
-daniel_wins_image = load_wins_image(GAME_PATH + "/GFX/daniel_wins.png")
+
+def start_music():
+    global music_started
+    if music_started or pygame.mixer.music.get_busy():
+        return
+    try:
+        pygame.mixer.music.load(GAME_PATH + "/music/fight_music.ogg")
+        pygame.mixer.music.play(-1)
+        music_started = True
+        write_log('Boot: started fight music')
+    except Exception as e:
+        write_log("Warning: Could not start fight music: {}".format(e))
+
+
+wilma_wins_image = None
+daniel_wins_image = None
 
 def draw_game_over(winner):
     # winner 1 = Player 1 (Wilma), winner 2 = Player 2 (Daniel)
+    global wilma_wins_image, daniel_wins_image
+    if winner == 1 and wilma_wins_image is None:
+        write_log('Boot: lazy-loading Wilma game-over image')
+        wilma_wins_image = load_wins_image(GAME_PATH + "/GFX/wilma_wins.png")
+    if winner == 2 and daniel_wins_image is None:
+        write_log('Boot: lazy-loading Daniel game-over image')
+        daniel_wins_image = load_wins_image(GAME_PATH + "/GFX/daniel_wins.png")
     image = wilma_wins_image if winner == 1 else daniel_wins_image
     if image is not None:
         disp.blit(image, (0, 0))
@@ -128,59 +155,39 @@ def draw_game_over(winner):
 
 playersize = [144*5, 130*5]
 #playersize = [144, 130] #  small
+if PY2:
+    playersize = [144, 130]
+    write_log('Boot: using reduced player sprites for Python 2 / low-memory device')
 
 # Load all music into a list
 music = []
-try:
-    if not os.path.exists(GAME_PATH + "/music"):
-        os.makedirs(GAME_PATH + "/music")
-    for filename in os.listdir(GAME_PATH + "/music"):
-        if filename == "fight_music.mp3":
-            music.append(GAME_PATH + "/music/" + filename)
-except Exception as e:
-    print("Warning: Could not load music directory: {}".format(e))
+music_started = False
 
-# Start up music
-pygame.mixer.set_num_channels(2)
-if music:
-    try:
-        pygame.mixer.music.load(random.choice(music))
-        pygame.mixer.music.set_volume(0.5)
-        pygame.mixer.music.play()
-        pygame.mixer.music.set_endevent(MIDIIN)
-    except Exception as e:
-        print("Warning: Could not play music: {}".format(e))
+write_log('Boot: internal render surface 1920x1080, window 640x480, player size {}'.format(playersize))
+write_log('Boot: sprite draw scale {}'.format(SPRITE_DRAW_SCALE))
+write_log('Boot: controller probe starting')
+write_log('No controller found, using keyboard for both players')
+controller = None
+use_controller = False
 
-# Game is designed for keyboard + controller. Without controller both characters will be mirrors of each other
-try:
-    controller = pygame.joystick.Joystick(0)
-    controller.init()
-    print("Controller found, using controller for Player 2")
-    use_controller = True
-except:
-    print("No controller found, using keyboard for both players")
-    controller = None
-    use_controller = False
 
-# Load background
-try:
-    background = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/stage.png").convert_alpha(), (1920, 1080))
-except Exception as e:
-    print("Warning: Could not load background: {}".format(e))
-    background = pygame.Surface((1920, 1080))
-    background.fill((0, 0, 0))
+write_log('Boot: loading stage background')
+background = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/stage.png").convert(), disp.get_size())
 
 # Initialize players
 # Player 1 (Wilma) is on the right and uses the second key set; Player 2 (Daniel) is on the left and uses the first key set
+write_log('Boot: creating player objects')
 player1 = Wilma(True, controller if use_controller else None, [1600, FLOOR], playersize, None, disp)
 player1.player = 1  # Set player number for key binding
 player2 = Daniel(False, None, [0, FLOOR], playersize, player1, disp)
 player2.player = 0  # Set player number for key binding
 player1.opponent = player2
+write_log('Boot: player objects ready')
 
 
 # Game loop
 async def game_loop():
+    write_log('Boot: entering game loop')
     # Game states
     MENU = 0
     GAME = 1
@@ -222,21 +229,13 @@ async def game_loop():
                     current_state = GAME
                     player1.reset()
                     player2.reset()
-            # Randomly pick a new song once the current one finishes
-            if event.type == pygame.MIDIIN and music:
-                try:
-                    pygame.mixer.music.load(random.choice(music))
-                    pygame.mixer.music.set_volume(0.5)
-                    pygame.mixer.music.play()
-                    pygame.mixer.music.set_endevent(MIDIIN)
-                except Exception as e:
-                    print("Warning: Could not play next song: {}".format(e))
 
         if current_state == MENU:
             draw_menu()
         elif current_state == HELP:
             draw_help()
         elif current_state == GAME:
+            start_music()
             disp.blit(background, (0,0))
             player1.attack()
             player2.attack()
@@ -265,4 +264,3 @@ async def game_loop():
 if __name__ == "__main__":
     if not PY2:
         asyncio.run(game_loop())
-

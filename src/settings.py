@@ -1,6 +1,7 @@
 from pygame.mixer import Sound, init
 from pygame.locals import *
 import os
+import sys
 
 GAME_PATH = os.path.dirname(os.path.realpath(__file__))
 
@@ -49,6 +50,8 @@ JUMP_STR = -50
 ATTACK_CD = 100
 TOTAL_HEALTH = 50
 TOLERANCE = 0.5  # Joystick tolerance
+PY2 = int(sys.version.split('.').pop(0)) == 2
+SPRITE_DRAW_SCALE = 4 if PY2 else 1
 
 # Template values for inputs
 DEFAULT_INPUTS = [
@@ -157,20 +160,20 @@ if not os.path.exists(GAME_PATH + "/SFX"):
 if not os.path.exists(GAME_PATH + "/SFX/Daniel"):
     os.makedirs(GAME_PATH + "/SFX/Daniel")
 
-DANIEL_DEATH_SFX = load_sound("SFX/Daniel/death.wav")
-DANIEL_HURT_SFX = load_sound("SFX/Daniel/hurt.wav")
-DANIEL_JUMP_SFX = load_sound("SFX/Daniel/jump.wav")
-DANIEL_HEAVY_SFX = load_sound("SFX/Daniel/heavy.wav")
-DANIEL_MEDIUM_SFX = load_sound("SFX/Daniel/medium.wav")
-DANIEL_LIGHT_SFX = load_sound("SFX/Daniel/light.wav")
-DANIEL_HADOUKEN_SFX = load_sound("SFX/Daniel/hadouken.mp3")
+DANIEL_DEATH_SFX = load_sound("SFX/Daniel/death.ogg")
+DANIEL_HURT_SFX = load_sound("SFX/Daniel/hurt.ogg")
+DANIEL_JUMP_SFX = load_sound("SFX/Daniel/jump.ogg")
+DANIEL_HEAVY_SFX = load_sound("SFX/Daniel/heavy.ogg")
+DANIEL_MEDIUM_SFX = load_sound("SFX/Daniel/medium.ogg")
+DANIEL_LIGHT_SFX = load_sound("SFX/Daniel/light.ogg")
+DANIEL_HADOUKEN_SFX = load_sound("SFX/Daniel/hadouken.ogg")
 
-WILMA_HURT_SFX = load_sound("SFX/Wilma/hurt.wav")
-WILMA_JUMP_SFX = load_sound("SFX/Wilma/jump.wav")
-WILMA_HEAVY_SFX = load_sound("SFX/Wilma/heavy.wav")
-WILMA_MEDIUM_SFX = load_sound("SFX/Wilma/medium.wav")
-WILMA_LIGHT_SFX = load_sound("SFX/Wilma/light.wav")
-WILMA_HADOUKEN_SFX = load_sound("SFX/Wilma/hadouken.mp3")
+WILMA_HURT_SFX = load_sound("SFX/Wilma/hurt.ogg")
+WILMA_JUMP_SFX = load_sound("SFX/Wilma/jump.ogg")
+WILMA_HEAVY_SFX = load_sound("SFX/Wilma/heavy.ogg")
+WILMA_MEDIUM_SFX = load_sound("SFX/Wilma/medium.ogg")
+WILMA_LIGHT_SFX = load_sound("SFX/Wilma/light.ogg")
+WILMA_HADOUKEN_SFX = load_sound("SFX/Wilma/hadouken.ogg")
 
 
 

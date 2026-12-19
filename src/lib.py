@@ -96,6 +96,14 @@ class Character(pygame.sprite.Sprite):
             self.player = 1
         self.channel = pygame.mixer.Channel(self.player)
 
+    def scale_for_display(self, surface):
+        if SPRITE_DRAW_SCALE == 1:
+            return surface
+        return pygame.transform.scale(
+            surface,
+            (surface.get_width() * SPRITE_DRAW_SCALE, surface.get_height() * SPRITE_DRAW_SCALE),
+        )
+
     # Animations are stored in a queue that gets evaluated every game loop
     def queue_add_frames(self, frames, force=False):
         if not self.frame_queue or force:
@@ -608,23 +616,26 @@ class Character(pygame.sprite.Sprite):
 
             # Index is used to know when animations have finished
             self.current_frame_index = self.frames.index(frame)
+            frame = self.scale_for_display(frame)
             if self.flip:  # Flip image and right align surface
                 frame = pygame.transform.flip(frame, True, False)
                 blitcoordinate = [self.rect.bottomright[0] - frame.get_size()[0], self.rect.bottomright[1] - frame.get_size()[1]]
                 self.disp.blit(frame, blitcoordinate)
             else:
-                self.disp.blit(frame, self.rect)
+                blitcoordinate = [self.rect.bottomleft[0], self.rect.bottomleft[1] - frame.get_size()[1]]
+                self.disp.blit(frame, blitcoordinate)
             self.current_frame = frame
         # If no new frame, display previous frame
         else:
             if self.current_frame is None:
                 # No frame has been drawn yet (animation starts on a delay), fall back to the first frame
-                self.current_frame = self.frames[0]
+                self.current_frame = self.scale_for_display(self.frames[0])
             if self.flip:
                 blitcoordinate = [self.rect.bottomright[0] - self.current_frame.get_size()[0], self.rect.bottomright[1] - self.current_frame.get_size()[1]]
                 self.disp.blit(self.current_frame, blitcoordinate)
             else:
-                self.disp.blit(self.current_frame, self.rect)
+                blitcoordinate = [self.rect.bottomleft[0], self.rect.bottomleft[1] - self.current_frame.get_size()[1]]
+                self.disp.blit(self.current_frame, blitcoordinate)
 
     # Clear action and frame queues
     def finish_action(self):
@@ -715,6 +726,8 @@ class Daniel(Character):
                     if frame:
                         if self.flip:
                             frame = pygame.transform.flip(frame, True, False)
+
+                        frame = self.scale_for_display(frame)
 
                         # Because the frames of the animation are different sizes, we must change the hitbox and center it every time
                         center = rect.center
