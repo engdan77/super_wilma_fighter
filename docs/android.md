@@ -6,7 +6,7 @@ and pass PWA installability checks (manifest, icons, service worker; see `tools/
 
 ## Needed from you
 
-- GitHub Pages enabled (Settings -> Pages -> Source: GitHub Actions) and the final site URL, e.g. `https://<user>.github.io/wilma-fighter/`.
+- GitHub Pages enabled (Settings -> Pages -> Source: GitHub Actions). Site URL: `https://engdan77.github.io/super_wilma_fighter/`.
 - A package id, e.g. `com.engdan77.wilmafighter`.
 - An Android signing keystore (you create it, keep it private; never commit it).
 - JDK 17 (the Android SDK can be downloaded by Bubblewrap itself) and Node.js.
@@ -19,7 +19,7 @@ and pass PWA installability checks (manifest, icons, service worker; see `tools/
 3. Initialise in an empty folder (kept outside this repo or in a git-ignored `android/`):
 
    ```
-   bubblewrap init --manifest https://<user>.github.io/wilma-fighter/manifest.webmanifest
+   bubblewrap init --manifest https://engdan77.github.io/super_wilma_fighter/manifest.webmanifest
    ```
 
    Answer the prompts: package id, app name, and create/point to the keystore.
@@ -50,8 +50,8 @@ avoids the issue. The manifest uses relative `start_url`/`scope` (`./`) so it ma
 
 ## Caveats
 
-- The game currently supports keyboard and gamepad only. On a phone there are no touch controls,
-  so the app is unusable without on-screen controls (or an attached gamepad/keyboard). This is a separate piece of work.
+- On-screen touch controls for Wilma (Player 1) exist in `src/touch.py` and appear on the first touch (toggle: corner button or F2).
+  On Android TV, use a gamepad or keyboard.
 - First launch downloads the pygbag/Python WASM runtime (about 10-30 MB); the service worker caches it afterwards.
 - Audio and fullscreen need a user gesture; the game shows a "click or press a key to start" screen.
 - Bubblewrap was not run as part of this repo setup (no Android toolchain verified); the steps above are the documented recipe.
