@@ -1,6 +1,7 @@
 import pygame
 import random
 from settings import *
+import touch
 from itertools import cycle, chain
 from pygame.locals import *
 
@@ -154,7 +155,7 @@ class Character(pygame.sprite.Sprite):
 
     # Some actions do not want to be reactivated if the key is held down, so we can compare the current input to the previous input to see if any keys are held down
     def keyboard_input(self, held=True):
-        keys = pygame.key.get_pressed()
+        keys = touch.merge(pygame.key.get_pressed())
         # Use different key bindings based on which player this is
         if getattr(self, 'ai', False):  # Computer controlled player
             inputs = self.ai_inputs()

@@ -50,6 +50,8 @@ uv run pygbag --build src  # build only, output in src/build/web
 
 The game starts after a click or key press (browsers require a user gesture for audio).
 
+On-screen touch controls (Wilma only: D-pad, 3 punches, 3 kicks, MENU) are in `src/touch.py`. They stay hidden on desktop and appear on the first touch on a phone/tablet. A small corner button (top right) or `F2` toggles them on or off.
+
 ## OnionOS port
 
 The OnionOS port (Python 2 / old PyGame) is built from the frozen copy in `onionos_src/`, which must not receive WASM/Android changes (see `onionos_src/FROZEN.md`). The git tag `onionos-last-working` marks the original state.

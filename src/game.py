@@ -10,6 +10,7 @@ import random
 import os
 import sys
 import asyncio
+import touch
 
 PYGAME_VERSION = pygame.version.ver
 PY2 = int(sys.version.split('.').pop(0)) == 2
@@ -216,7 +217,7 @@ async def game_loop():
         # Browsers require a user gesture before audio can play
         waiting = True
         while waiting:
-            for event in pygame.event.get():
+            for event in touch.start_events(pygame.event.get()):
                 if event.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN, pygame.FINGERDOWN):
                     waiting = False
             disp.fill((0, 0, 0))
@@ -232,7 +233,7 @@ async def game_loop():
 
     running = True
     while running:
-        events = pygame.event.get()
+        events = touch.update(pygame.event.get()) if not PY2 else pygame.event.get()
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
@@ -286,6 +287,7 @@ async def game_loop():
         elif current_state == GAME_OVER:
             draw_game_over(winner)
 
+        touch.draw(disp)
         present()
         pygame.display.flip()
         clock.tick(60)

@@ -20,7 +20,8 @@ os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
 import pygame
 
 ROOT = Path(__file__).resolve().parent.parent
-ICON_SRC = ROOT / 'src' / 'GFX' / 'game_icon.png'
+ICON_SRC = ROOT / 'assets' / 'screen.png'  # 256x360 portrait; cropped to a square
+ICON_CROP_TOP = 30
 NAME = 'Super Wilma Fighter'
 
 SW = """const CACHE = 'wilma-fighter-%(version)s';
@@ -59,7 +60,9 @@ self.addEventListener('fetch', (e) => {
 def make_icon(size: int, out: Path):
     pygame.init()
     img = pygame.image.load(str(ICON_SRC))
-    pygame.image.save(pygame.transform.scale(img, (size, size)), str(out))
+    side = img.get_width()
+    square = img.subsurface(pygame.Rect(0, ICON_CROP_TOP, side, side))
+    pygame.image.save(pygame.transform.smoothscale(square.copy(), (size, size)), str(out))
 
 
 def main():
