@@ -6,8 +6,7 @@
 Yet another fighting game inspired by Super Street Fighter from those good old SNES days 🤓💥 ... the characters being myself and my daughter throwing punches and kicks at each other on the rear side of our house...
 
 <center>
-
-<img src="/Users/edo/Library/Caches/Clop/images/50234.png" alt="50234" style="zoom: 33%;" />
+<img src="https://raw.githubusercontent.com/engdan77/project_images/master/pics/50234.png" alt="50234" style="zoom: 33%;" />
 
 
 
