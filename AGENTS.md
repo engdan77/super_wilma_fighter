@@ -33,7 +33,11 @@ source.include_exts = py,png,ogg
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame
 orientation = landscape
 fullscreen = 1
-icon.filename = %(source.dir)s/GFX/game_icon.png
+icon.filename = %(source.dir)s/GFX/android_icon.png
+android.add_resources = %(source.dir)s/GFX/android_tv_banner.png:drawable/banner.png
+android.extra_manifest_xml = %(source.dir)s/android/extra_manifest.xml
+android.extra_manifest_application_arguments = %(source.dir)s/android/manifest_app_args.xml
+android.manifest.intent_filters = %(source.dir)s/android/tv_intent_filters.xml
 android.archs = armeabi-v7a
 android.accept_sdk_license = True
 android.minapi = 21
