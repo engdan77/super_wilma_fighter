@@ -36,6 +36,23 @@
 - B/Circle or Back/Select: menu back
 - Special moves work the same as keyboard.
 
+## Quick start (one line, no clone needed)
+
+Install [uv](https://docs.astral.sh/uv/) once:
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Then start the game with a single line:
+
+```bash
+uvx --from git+https://github.com/engdan77/super_wilma_fighter super-wilma-fighter
+```
+
 ## Running (uv)
 
 The source code lives in `src/`. Assets are loaded relative to the working directory, so run from there:
