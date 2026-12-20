@@ -56,6 +56,37 @@ def nested_sum(array):
     return sum(sum(i) if isinstance(i, list) else i for i in array)
 
 
+def empty_inputs():
+    return [list(DEFAULT_INPUTS[0]), list(DEFAULT_INPUTS[1])]
+
+
+def joystick_axis(controller, axis):
+    try:
+        if axis < controller.get_numaxes():
+            return controller.get_axis(axis)
+    except pygame.error:
+        pass
+    return 0.0
+
+
+def joystick_button(controller, button):
+    try:
+        if button < controller.get_numbuttons():
+            return bool(controller.get_button(button))
+    except pygame.error:
+        pass
+    return False
+
+
+def joystick_hat(controller, hat):
+    try:
+        if hat < controller.get_numhats():
+            return controller.get_hat(hat)
+    except pygame.error:
+        pass
+    return (0, 0)
+
+
 # Convert spritesheet to list of sprites
 def parse_spritesheet(spritesheet, cellsize, columns, rows, scale):
     frames = []
@@ -172,36 +203,52 @@ class Character(pygame.sprite.Sprite):
 
     def controller_input(self, held=True):
         # By default we assume that there is no input
-        controls = DEFAULT_INPUTS
-        # Movement
-        # Axis 1 - left joystick, up/down
-        # AXis 2 - left joystick, left/right
-        if self.controller.get_axis(1) < -TOLERANCE:
+        controls = empty_inputs()
+
+        # Movement: left stick, D-pad hat, and Android/SDL D-pad axes.
+        vertical = joystick_axis(self.controller, 1)
+        horizontal = joystick_axis(self.controller, 0)
+        dpad_x = joystick_axis(self.controller, 6)
+        dpad_y = joystick_axis(self.controller, 7)
+
+        if vertical < -TOLERANCE or dpad_y < -TOLERANCE:
             controls[0][0] = True
-        if self.controller.get_axis(1) > TOLERANCE:
+        if vertical > TOLERANCE or dpad_y > TOLERANCE:
             controls[0][1] = True
-        if self.controller.get_axis(0) < -TOLERANCE:
+        if horizontal < -TOLERANCE or dpad_x < -TOLERANCE:
             controls[0][2] = True
-        if self.controller.get_axis(0) > TOLERANCE:
+        if horizontal > TOLERANCE or dpad_x > TOLERANCE:
             controls[0][3] = True
+
+        for hat in range(getattr(self.controller, 'get_numhats', lambda: 0)()):
+            x, y = joystick_hat(self.controller, hat)
+            if y > 0:
+                controls[0][0] = True
+            if y < 0:
+                controls[0][1] = True
+            if x < 0:
+                controls[0][2] = True
+            if x > 0:
+                controls[0][3] = True
 
         # Attack
         for count, i in enumerate(controller_binds):
-            controls[1][count] = self.controller.get_button(i)
+            controls[1][count] = joystick_button(self.controller, i)
 
         # Compare input to previous input to get rid of held buttons
         if not held:
             if self.input_buffer[-1] == controls:
-                return DEFAULT_INPUTS
+                return empty_inputs()
         self.input_buffer.append(controls)
         return controls
 
     # This function allows us to play the game without a controller, although the inputs will control both characters
     def get_input(self, held=True):
+        if getattr(self, 'ai', False):
+            return self.keyboard_input(held)
         if self.controller:
             return self.controller_input(held)
-        else:
-            return self.keyboard_input(held)
+        return self.keyboard_input(held)
 
     def move(self, jump_side_frames, jump_frames, walk_right_frames, walk_left_frames, crouching_frames, crouch_up_frames, jump_sfx):
         dx = 0

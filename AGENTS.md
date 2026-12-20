@@ -127,11 +127,17 @@ adb shell "run-as com.engdan77.superwilmafighter cat files/app/crash_report.log"
 Healthy launch reaches:
 
 ```text
+Boot: joystick device count <n>
+Boot: game controller count 2
+Boot: Wilma controller: <controller name>
+Boot: Daniel controller: <controller name>
 Boot: player objects ready
 Boot: namespace loaded; GAME_PATH=/data/data/com.engdan77.superwilmafighter/files/app
 Boot: running asyncio game loop (attempt 1)
 Boot: entering game loop
 ```
+
+Controller support is initialized at launch with `pygame.joystick`. Controller 1 controls Wilma; controller 2 controls Daniel in 2-player mode. The APK must be rebuilt/reinstalled after controller mapping changes.
 
 ## Host/toolchain caveats seen on this machine
 

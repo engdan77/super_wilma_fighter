@@ -25,9 +25,16 @@
 - Special Move (Hadouken): Down, Down-Forward, Forward + Punch
 
 ### Controller Support
-- Left Stick: Movement
-- ABXY + Bumpers: Attacks
-- Special moves work the same as keyboard
+- Up to two Bluetooth/USB controllers are detected at launch.
+- Controller 1 controls Wilma.
+- Controller 2 controls Daniel in 2-player mode.
+- In 1-player mode Daniel stays computer-controlled.
+- Left stick or D-pad: Movement
+- X/Square, Y/Triangle, RB/R1: Punches
+- A/Cross, B/Circle, LB/L1: Kicks
+- A/Cross or Start/Menu: menu select
+- B/Circle or Back/Select: menu back
+- Special moves work the same as keyboard.
 
 ## Running (uv)
 

@@ -32,12 +32,22 @@ keyboard_map_p2 = {
             keyboard_binds_p2[1][4]: 'mkick', keyboard_binds_p2[1][5]: 'hkick'
 }
 
-# Controller controls, joystick controls are handled separately
+# Controller controls, joystick controls are handled separately.
+# SDL/Pygame button order for common Bluetooth pads:
+#   0=A/Cross, 1=B/Circle, 2=X/Square, 3=Y/Triangle, 4=LB/L1, 5=RB/R1
 controller_binds = [2, 3, 5, 0, 1, 4]  # Low punch, med punch, high punch, low kick, med kick, high kick
 controller_map = {
                 controller_binds[0]: 'lpunch', controller_binds[1]: 'mpunch', controller_binds[2]: 'hpunch',
                 controller_binds[3]: 'lkick', controller_binds[4]: 'mkick', controller_binds[5]: 'hkick'
 }
+
+# Menu/navigation buttons for SDL game controllers.
+controller_menu_select_buttons = (0, 7, 9)  # A/Cross, Start/Menu
+controller_menu_back_buttons = (1, 6)  # B/Circle, Back/Select
+controller_menu_up_buttons = (11,)
+controller_menu_down_buttons = (12,)
+controller_menu_left_buttons = (13,)
+controller_menu_right_buttons = (14,)
 
 # Game constants
 SPEED = 7

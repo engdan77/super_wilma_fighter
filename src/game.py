@@ -37,6 +37,138 @@ def write_log(msg):
             pass
 
 
+_controller_nav_state = {}
+_controller_refresh_state = {"last": 0}
+
+
+def _safe_controller_name(controller):
+    try:
+        return controller.get_name()
+    except pygame.error:
+        return "Unknown controller"
+
+
+def _is_game_controller(controller):
+    name = _safe_controller_name(controller).lower()
+    ignored = ("tpv_", "mtkinp", "virtual-", "accelerometer", "remote", "mutilrc", "smtrc")
+    if any(token in name for token in ignored):
+        return False
+    try:
+        return controller.get_numbuttons() >= 4 and (
+            controller.get_numaxes() >= 2 or controller.get_numhats() >= 1
+        )
+    except pygame.error:
+        return False
+
+
+def discover_controllers():
+    controllers = []
+    try:
+        pygame.joystick.init()
+        count = pygame.joystick.get_count()
+    except pygame.error as e:
+        write_log("Warning: controller init failed: {}".format(e))
+        return controllers
+
+    write_log("Boot: joystick device count {}".format(count))
+    for index in range(count):
+        try:
+            controller = pygame.joystick.Joystick(index)
+            controller.init()
+            details = "name='{}' axes={} buttons={} hats={}".format(
+                _safe_controller_name(controller),
+                controller.get_numaxes(),
+                controller.get_numbuttons(),
+                controller.get_numhats(),
+            )
+            if _is_game_controller(controller):
+                controllers.append(controller)
+                write_log("Boot: game controller {} accepted: {}".format(index, details))
+            else:
+                write_log("Boot: joystick device {} ignored: {}".format(index, details))
+        except pygame.error as e:
+            write_log("Warning: controller {} init failed: {}".format(index, e))
+    write_log("Boot: game controller count {}".format(len(controllers)))
+    return controllers
+
+
+def assign_player_controllers():
+    controllers = discover_controllers()
+    player1_controller = controllers[0] if len(controllers) >= 1 else None
+    player2_controller = controllers[1] if len(controllers) >= 2 else None
+    if player1_controller:
+        write_log("Boot: Wilma controller: {}".format(_safe_controller_name(player1_controller)))
+    else:
+        write_log("Boot: Wilma controller not found; using keyboard/touch")
+    if player2_controller:
+        write_log("Boot: Daniel controller: {}".format(_safe_controller_name(player2_controller)))
+    else:
+        write_log("Boot: Daniel controller not found; using keyboard or AI")
+    return controllers, player1_controller, player2_controller
+
+
+def is_controller_device_event(event):
+    return event.type in (
+        getattr(pygame, "JOYDEVICEADDED", -1),
+        getattr(pygame, "JOYDEVICEREMOVED", -2),
+    )
+
+
+def controller_menu_action(event):
+    if event.type == pygame.JOYBUTTONDOWN:
+        button = event.button
+        if button in controller_menu_select_buttons:
+            return "select"
+        if button in controller_menu_back_buttons:
+            return "back"
+        if button in controller_menu_up_buttons:
+            return "up"
+        if button in controller_menu_down_buttons:
+            return "down"
+        if button in controller_menu_left_buttons:
+            return "left"
+        if button in controller_menu_right_buttons:
+            return "right"
+
+    if event.type == pygame.JOYHATMOTION:
+        x, y = event.value
+        if y > 0:
+            return "up"
+        if y < 0:
+            return "down"
+        if x < 0:
+            return "left"
+        if x > 0:
+            return "right"
+
+    if event.type == pygame.JOYAXISMOTION and event.axis in (1, 7):
+        if event.value < -TOLERANCE:
+            direction = "up"
+        elif event.value > TOLERANCE:
+            direction = "down"
+        else:
+            direction = None
+        key = (getattr(event, "instance_id", getattr(event, "joy", 0)), event.axis)
+        if _controller_nav_state.get(key) != direction:
+            _controller_nav_state[key] = direction
+            return direction
+    return None
+
+
+def keyboard_menu_action(event):
+    if event.type != pygame.KEYDOWN:
+        return None
+    if event.key == pygame.K_ESCAPE:
+        return "back"
+    if event.key == pygame.K_UP:
+        return "up"
+    if event.key == pygame.K_DOWN:
+        return "down"
+    if event.key == pygame.K_SPACE:
+        return "select"
+    return "key"
+
+
 write_log('Current game path: ' + GAME_PATH)
 
 # Game state
@@ -174,9 +306,7 @@ music_started = False
 write_log('Boot: internal render surface 1920x1080, window 640x480, player size {}'.format(playersize))
 write_log('Boot: sprite draw scale {}'.format(SPRITE_DRAW_SCALE))
 write_log('Boot: controller probe starting')
-write_log('No controller found, using keyboard for both players')
-controller = None
-use_controller = False
+controllers, player1_controller, player2_controller = assign_player_controllers()
 
 
 write_log('Boot: loading stage background')
@@ -185,10 +315,10 @@ background = pygame.transform.scale(pygame.image.load(GAME_PATH + "/GFX/stage.pn
 # Initialize players
 # Player 1 (Wilma) is on the right and uses the second key set; Player 2 (Daniel) is on the left and uses the first key set
 write_log('Boot: creating player objects')
-player1 = Wilma(True, controller if use_controller else None, [1600, FLOOR], playersize, None, disp)
-player1.player = 1  # Set player number for key binding
-player2 = Daniel(False, None, [0, FLOOR], playersize, player1, disp)
-player2.player = 0  # Set player number for key binding
+player1 = Wilma(True, player1_controller, [1600, FLOOR], playersize, None, disp)
+player1.player = 1  # Wilma: controller 1, touch controls, or arrow-key set
+player2 = Daniel(False, player2_controller, [0, FLOOR], playersize, player1, disp)
+player2.player = 0  # Daniel: controller 2 or WASD key set
 player1.opponent = player2
 write_log('Boot: player objects ready')
 
@@ -237,32 +367,40 @@ async def game_loop():
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    if current_state in (GAME_OVER, GAME, HELP):
-                        current_state = MENU
-                    else:
-                        running = False
-                if current_state == MENU:
-                    if event.key == pygame.K_UP:
-                        menu_index = (menu_index - 1) % len(MENU_ITEMS)
-                    elif event.key == pygame.K_DOWN:
-                        menu_index = (menu_index + 1) % len(MENU_ITEMS)
-                    elif event.key == pygame.K_SPACE:
-                        if menu_index == 2:
-                            current_state = HELP
-                        else:
-                            current_state = GAME
-                            player2.ai = (menu_index == 0)  # 1 Spelare: Daniel is computer controlled
-                            player2.ai_hold = 0
-                            player1.reset()
-                            player2.reset()
-                elif event.key == pygame.K_SPACE and current_state == HELP:
+            if is_controller_device_event(event):
+                now = pygame.time.get_ticks()
+                if now - _controller_refresh_state["last"] > 1000:
+                    _controller_refresh_state["last"] = now
+                    controllers, player1_controller, player2_controller = assign_player_controllers()
+                    player1.controller = player1_controller
+                    player2.controller = player2_controller
+
+            action = keyboard_menu_action(event) or controller_menu_action(event)
+            if action == "back":
+                if current_state in (GAME_OVER, GAME, HELP):
                     current_state = MENU
-                if current_state == GAME_OVER and event.key != pygame.K_ESCAPE and pygame.time.get_ticks() - game_over_time >= 2000:
-                    current_state = GAME
-                    player1.reset()
-                    player2.reset()
+                else:
+                    running = False
+            elif current_state == MENU:
+                if action == "up":
+                    menu_index = (menu_index - 1) % len(MENU_ITEMS)
+                elif action == "down":
+                    menu_index = (menu_index + 1) % len(MENU_ITEMS)
+                elif action == "select":
+                    if menu_index == 2:
+                        current_state = HELP
+                    else:
+                        current_state = GAME
+                        player2.ai = (menu_index == 0)  # 1 Spelare: Daniel is computer controlled
+                        player2.ai_hold = 0
+                        player1.reset()
+                        player2.reset()
+            elif current_state == HELP and action == "select":
+                current_state = MENU
+            elif current_state == GAME_OVER and action and pygame.time.get_ticks() - game_over_time >= 2000:
+                current_state = GAME
+                player1.reset()
+                player2.reset()
 
         if current_state == MENU:
             draw_menu()
