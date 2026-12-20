@@ -60,11 +60,18 @@ def write_crash_report(path, stage, err):
 def get_namespace_from_source(file='game.py', python2=False):
     source_dir = get_source_dir()
     game_file = os.path.join(source_dir, file)
+    ns = dict()
+    ns['GAME_PATH'] = source_dir
+    if not os.path.exists(game_file) and not python2:
+        # python-for-android ships compiled .pyc files in the installed app.
+        # Fall back to importing the module when the source file is absent.
+        module_name = os.path.splitext(file)[0]
+        module = __import__(module_name)
+        module.GAME_PATH = source_dir
+        return module.__dict__
     source_code = io.open(game_file, encoding="utf-8").read()
     if python2:
         source_code = py2to3(source_code)
-    ns = dict()
-    ns['GAME_PATH'] = source_dir
     exec(source_code, ns)
     return ns
 

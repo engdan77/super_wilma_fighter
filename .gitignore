@@ -35,4 +35,9 @@ ENV/
 
 # Misc
 .DS_Store
-Thumbs.db .venv/
+Thumbs.db
+.venv/
+.buildozer/
+bin/
+log.txt
+crash_report.log
