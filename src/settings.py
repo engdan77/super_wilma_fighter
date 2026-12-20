@@ -50,13 +50,16 @@ controller_menu_left_buttons = (13,)
 controller_menu_right_buttons = (14,)
 
 # Game constants
-SPEED = 7
-AIR_SPEED = 12
-GRAVITY = 2
-XGRAVITY = 3
+# Android TV often renders below the desktop frame rate; gameplay is frame-based,
+# so Android gets a small pace boost while desktop/OnionOS keep their original feel.
+ANDROID_PACE_MULTIPLIER = 1.4 if sys.platform == "android" else 1.0
+SPEED = int(round(7 * ANDROID_PACE_MULTIPLIER))
+AIR_SPEED = int(round(12 * ANDROID_PACE_MULTIPLIER))
+GRAVITY = max(1, int(round(2 * ANDROID_PACE_MULTIPLIER * ANDROID_PACE_MULTIPLIER)))
+XGRAVITY = max(1, int(round(3 * ANDROID_PACE_MULTIPLIER)))
 SCREEN_WIDTH = 1920
 FLOOR = 980
-JUMP_STR = -50
+JUMP_STR = int(round(-50 * ANDROID_PACE_MULTIPLIER))
 ATTACK_CD = 100
 TOTAL_HEALTH = 50
 TOLERANCE = 0.5  # Joystick tolerance
