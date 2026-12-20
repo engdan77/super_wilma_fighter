@@ -1,6 +1,15 @@
 # Super Wilma Fighter
 
-## Controls
+> ℹ️ Claude's Sonnet 5.5 model is that I have to thank most for helping throwing this together in short time, compared to the game [Wilmut Invader](https://github.com/engdan77/wilmut_invader) the last year that took way longer time, but also taught me way more about PyGame.
+
+## Here we go again ...
+Yet another fighting game inspired by Super Street Fighter from those good old SNES days 🤓💥 ... the characters being myself and my daughter throwing punches and kicks at each other on the rear side of our house...
+
+<center>
+
+<img src="/Users/edo/Library/Caches/Clop/images/50234.png" alt="50234" style="zoom: 33%;" />
+
+
 
 ### Player 1 - Wilma (Keyboard)
 - Movement: Arrow Keys
