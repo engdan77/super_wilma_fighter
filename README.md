@@ -44,6 +44,11 @@ Yet another fighting game inspired by Super Street Fighter from those good old S
 - B/Circle or Back/Select: menu back
 - Special moves work the same as keyboard.
 
+## Run this game from within your browser
+
+Works best using Chrome, but should support any modern browser with support for WASM.
+Go to https://engdan77.github.io/super_wilma_fighter/
+
 ## Quick start (one line, no clone needed)
 
 Install [uv](https://docs.astral.sh/uv/) once:
